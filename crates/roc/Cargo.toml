@@ -13,7 +13,7 @@ categories = ["hardware-support"]
 bitflags = { version = "2", optional = true }
 log = { version = "0.4", optional = true }
 rocm-sys = { path = "../rocm-sys", version = "0.7" }
-rocm-include = { path = "../rocm-include", version = "0.3" }
+rocm-include = { path = "../rocm-include", version = "0.4" }
 stable_auto = { version = "0.4", optional = true, features = ["alloc"] }
 half = { version = "2.7.1", default-features = false, optional = true }
 lowp = { version = "0.1.0", default-features = false, optional = true }
@@ -28,7 +28,6 @@ windows-sys = { version = "0.61.2", features = ["Win32_Foundation"] }
 rocm-build = { path = "../rocm-build", version = "0.3.1" }
 
 [features]
-default = ["hiprtc", "dynamic-loading"]
 # ROCm libraries
 hip = ["rocm-sys/hip", "dep:bitflags"]
 hiprtc = ["rocm-sys/hiprtc", "hip"]

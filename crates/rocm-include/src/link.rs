@@ -3,7 +3,7 @@
 #[cfg(feature = "std")]
 macro_rules! link {
     (
-        $lib:ident : $cfg_ver:ident;
+        $lib:ident : $lib_str:literal : $cfg_ver:ident;
         dev $prefix:ident $suffix:ident $paste:path;
 
         $(
@@ -16,7 +16,7 @@ macro_rules! link {
     ) => {
         pub(crate) mod $lib {
             pub(crate) fn is_rocm_lib_present() -> bool {
-                for path in $crate::link::get_lib_name_candidates(::core::stringify!($lib)) {
+                for path in $crate::link::get_lib_name_candidates($lib_str) {
                     if matches!(::std::fs::exists(path), Ok(true)) {
                         return true;
                     }
@@ -31,7 +31,7 @@ macro_rules! link {
 
         static $lib: ::std::sync::LazyLock<::libloading::Library> = {
             ::std::sync::LazyLock::new(|| {
-                let paths = $crate::link::get_lib_name_candidates(::core::stringify!($lib));
+                let paths = $crate::link::get_lib_name_candidates($lib_str);
                 for path in &paths {
                     if let Ok(lib) = unsafe {
                         ::libloading::Library::new(path)
@@ -39,7 +39,7 @@ macro_rules! link {
                         return lib;
                     }
                 }
-                panic!(::core::concat!("Unable to dynamically load the \"", ::core::stringify!($lib), "\" shared library - searched for library names: {:?}. \
+                panic!(::core::concat!("Unable to dynamically load the \"", $lib_str, "\" shared library - searched for library names: {:?}. \
 If the shared library is present on the system under a different name than one of those listed above, please open a GitHub issue."), paths);
             })
         };
@@ -61,7 +61,7 @@ If the shared library is present on the system under a different name than one o
                     $(
                         let ver = ::rocm_include::ver::ROCM_VERSION.expect("failed to get HIP version");
                         let min_ver = ::rocm_include::ver::Version { major: $major_version, minor: $minor_version };
-                        assert!(ver >= min_ver, ::core::concat!(::core::stringify!($name), " requires ", ::core::stringify!($lib), " version ^", ::core::stringify!($major_version), ".", ::core::stringify!($minor_version), ", found {}"), ver);
+                        assert!(ver >= min_ver, ::core::concat!(::core::stringify!($name), " requires ", $lib_str, " version ^", ::core::stringify!($major_version), ".", ::core::stringify!($minor_version), ", found {}"), ver);
                     )?
                     *$lib.get::<F>(::core::stringify!($name)).unwrap()
                 });
@@ -100,7 +100,7 @@ If the shared library is present on the system under a different name than one o
 #[cfg(not(feature = "std"))]
 macro_rules! link {
     (
-        $lib:ident : $cfg_ver:ident;
+        $lib:ident : $lib_str:literal : $cfg_ver:ident;
         dev $prefix:ident $suffix:ident $paste:path;
 
         $(
@@ -112,6 +112,7 @@ macro_rules! link {
         )*
     ) => {
         $(
+            #[link(name = $lib_str)]
             $(#[$cfg_internal(feature = "internal")])?
             $(#[cfg($cfg_ver = $version_string)])?
             $($(#[$cfg_strong(feature = "deprecated")])?)?

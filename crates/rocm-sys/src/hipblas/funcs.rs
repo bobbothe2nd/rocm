@@ -5,7 +5,7 @@ use rocm_include::ctype::*;
 // TODO: find actual version requirements
 
 rocm_include::link! {
-    hipblas : rocm_ver;
+    hipblas : "hipblas" : rocm_ver;
     dev hipblas_ _exists pastey::paste;
 
     hipblasStatus_t hipblasCreate(*mut hipblasHandle_t handle);

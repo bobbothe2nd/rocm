@@ -5,7 +5,7 @@ use rocm_include::ctype::*;
 // TODO: support hipFFTW, callback APIs, and memory management APIs
 
 rocm_include::link! {
-    hipfft : rocm_ver;
+    hipfft : "hipfft" : rocm_ver;
     dev hipfft_ _exists pastey::paste;
 
     hipfftResult hipfftPlan1d(*mut hipfftHandle plan, int nx, hipfftType type_, int batch);
