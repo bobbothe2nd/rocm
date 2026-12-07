@@ -304,61 +304,61 @@ pub struct longlong4 {
 #[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct float1 {
-    pub x: f32,
+    pub x: float,
 }
 #[repr(C)]
 #[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct float2 {
-    pub x: f32,
-    pub y: f32,
+    pub x: float,
+    pub y: float,
 }
 #[repr(C)]
 #[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct float3 {
-    pub x: f32,
-    pub y: f32,
-    pub z: f32,
+    pub x: float,
+    pub y: float,
+    pub z: float,
 }
 #[repr(C)]
 #[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct float4 {
-    pub x: f32,
-    pub y: f32,
-    pub z: f32,
-    pub w: f32,
+    pub x: float,
+    pub y: float,
+    pub z: float,
+    pub w: float,
 }
 #[repr(C)]
 #[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct double1 {
-    pub x: f64,
+    pub x: double,
 }
 #[repr(C)]
 #[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct double2 {
-    pub x: f64,
-    pub y: f64,
+    pub x: double,
+    pub y: double,
 }
 #[repr(C)]
 #[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct double3 {
-    pub x: f64,
-    pub y: f64,
-    pub z: f64,
+    pub x: double,
+    pub y: double,
+    pub z: double,
 }
 #[repr(C)]
 #[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct double4 {
-    pub x: f64,
-    pub y: f64,
-    pub z: f64,
-    pub w: f64,
+    pub x: double,
+    pub y: double,
+    pub z: double,
+    pub w: double,
 }
 
 pub type hipFloatComplex = float2;
