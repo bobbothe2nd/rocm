@@ -25,7 +25,7 @@ libc = { version = "0.2.191", default-features = false }
 windows-sys = { version = "0.61.2", features = ["Win32_Foundation"] }
 
 [build-dependencies]
-rocm-build = { path = "../rocm-build", version = "0.3.1" }
+rocm-build = { path = "../rocm-build", version = "0.3.3" }
 
 [features]
 default = ["hiprtc", "dynamic-loading", "stable_auto"]
