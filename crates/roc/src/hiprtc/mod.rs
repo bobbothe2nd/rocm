@@ -8,7 +8,9 @@ macro_rules! try_err {
     };
 }
 
-pub mod program;
+mod program;
+
+pub use program::{CompileOptions, Hsaco};
 
 use rocm_sys::hiprtc::hiprtcResult;
 
@@ -31,3 +33,19 @@ pub enum HiprtcError {
 }
 
 err_ty!(type HiprtcError = hiprtcResult is !HIPRTC_SUCCESS from rocm_sys::hiprtc::hiprtcGetErrorString;);
+
+use crate::hip::gfx::GfxVersion;
+
+pub fn compile(src: &str, arch: GfxVersion) -> Result<Hsaco, HiprtcError> {
+    let opts = &CompileOptions {
+        opt_level: None,
+        fast_math: None,
+        name: None,
+        defines: &[],
+        include_paths: &[],
+        arch,
+        options: &[],
+    };
+
+    Hsaco::compile(src, &opts)
+}

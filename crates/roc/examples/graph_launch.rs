@@ -2,10 +2,10 @@ use roc::{
     hip::{
         device::Device,
         graph::{Graph, GraphInstantiateFlags, KernelParams},
-        module::LaunchShape,
+        module::LaunchConfig,
         stream::{HipStream, StreamKind},
     },
-    hiprtc::program::{CompileOptions, Hsaco},
+    hiprtc::{CompileOptions, Hsaco},
 };
 
 const SRC: &str = r#"
@@ -62,9 +62,10 @@ fn main() {
         (&raw mut n).cast(),
     ];
 
-    let conf = LaunchShape {
+    let conf = LaunchConfig {
         grid: [LEN.div_ceil(128) as u32, 1, 1],
         block: [128, 1, 1],
+        shmem: 0,
     };
 
     let params = KernelParams::new(&func, &mut args, conf);

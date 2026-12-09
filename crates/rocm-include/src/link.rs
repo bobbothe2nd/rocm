@@ -51,7 +51,7 @@ If the shared library is present on the system under a different name than one o
                 $(#[$cfg_strong(feature = "deprecated")])?
                 #[deprecated = $note]
             )?
-            pub unsafe extern "C" fn $name(
+            pub unsafe fn $name(
                 $($arg: $(*$mut)* $arg_ty),*
             ) -> $(*$ret_mut)* $ret {
                 type F = unsafe extern "C" fn(
@@ -112,21 +112,28 @@ macro_rules! link {
         )*
     ) => {
         $(
-            #[link(name = $lib_str)]
             $(#[$cfg_internal(feature = "internal")])?
             $(#[cfg($cfg_ver = $version_string)])?
             $($(#[$cfg_strong(feature = "deprecated")])?)?
-            unsafe extern "C" {
-                $(
-                    #[doc = $docs]
-                )*
-                $(
-                    #[deprecated = $note]
-                )?
-                #[inline]
-                unsafe fn $name(
-                    $($arg: $(*$mut)* $arg_ty),*
-                ) -> $(*$ret_mut)* $ret;
+            pub unsafe fn $name(
+                $($arg: $(*$mut)* $arg_ty),*
+            ) -> $(*$ret_mut)* $ret {
+                #[link(name = $lib_str)]
+                unsafe extern "C" {
+                    $(
+                        #[doc = $docs]
+                    )*
+                    $(
+                        #[deprecated = $note]
+                    )?
+                    #[inline]
+                    unsafe fn $name(
+                        $($arg: $(*$mut)* $arg_ty),*
+                    ) -> $(*$ret_mut)* $ret;
+                }
+                unsafe {
+                    $name($($arg),*)
+                }
             }
 
             $(#[$cfg_internal(feature = "internal")])?

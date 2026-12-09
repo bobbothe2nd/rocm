@@ -58,7 +58,7 @@ impl Module {
 #[cfg(all(feature = "hiprtc", any(hiprtc, feature = "dynamic-loading")))]
 mod hiprtc {
     use super::*;
-    use crate::hiprtc::program::Hsaco;
+    use crate::hiprtc::Hsaco;
 
     impl Hsaco {
         pub fn load(&self) -> Result<Module, HipError> {
@@ -159,15 +159,15 @@ impl Func {
         dynamic_smem_bytes: usize,
         block_size: i32,
         flags: Option<u32>,
-    ) -> Result<LaunchShape, HipError> {
+    ) -> Result<LaunchConfig, HipError> {
         match flags {
             None => unsafe {
-                wrap_sys_res!(|conf: LaunchShape| hipModuleOccupancyMaxPotentialBlockSize(
+                wrap_sys_res!(|conf: LaunchConfig| hipModuleOccupancyMaxPotentialBlockSize(
                     conf.as_mut_ptr()
-                        .byte_add(offset_of!(LaunchShape, grid))
+                        .byte_add(offset_of!(LaunchConfig, grid))
                         .cast(),
                     conf.as_mut_ptr()
-                        .byte_add(offset_of!(LaunchShape, block))
+                        .byte_add(offset_of!(LaunchConfig, block))
                         .cast(),
                     self.raw,
                     dynamic_smem_bytes,
@@ -176,12 +176,12 @@ impl Func {
             },
             Some(flags) => unsafe {
                 wrap_sys_res!(
-                    |conf: LaunchShape| hipModuleOccupancyMaxPotentialBlockSizeWithFlags(
+                    |conf: LaunchConfig| hipModuleOccupancyMaxPotentialBlockSizeWithFlags(
                         conf.as_mut_ptr()
-                            .byte_add(offset_of!(LaunchShape, grid))
+                            .byte_add(offset_of!(LaunchConfig, grid))
                             .cast(),
                         conf.as_mut_ptr()
-                            .byte_add(offset_of!(LaunchShape, block))
+                            .byte_add(offset_of!(LaunchConfig, block))
                             .cast(),
                         self.raw,
                         dynamic_smem_bytes,
@@ -247,7 +247,7 @@ impl HipStream {
         &self,
         func: &Func,
         args: &mut [*mut u8],
-        conf: LaunchShape,
+        conf: LaunchConfig,
     ) -> Result<(), HipError> {
         unsafe {
             try_err!(
@@ -259,7 +259,7 @@ impl HipStream {
                     conf.block[0],
                     conf.block[1],
                     conf.block[2],
-                    0,
+                    conf.shmem,
                     self.raw,
                     args.as_mut_ptr().cast(),
                     null_mut(),
@@ -272,7 +272,32 @@ impl HipStream {
 
 #[cfg_attr(feature = "stable_auto", stable_auto::auto_opaque)]
 #[derive(Debug, Clone)]
-pub struct LaunchShape {
+pub struct LaunchConfig {
+    /// `[width, height, depth]` of grid in blocks.
     pub grid: [u32; 3],
+
+    /// `[x, y, z]` dimension of each thread block.
     pub block: [u32; 3],
+
+    /// Dynamic shared-memory size per block in bytes.
+    pub shmem: u32,
+}
+
+impl LaunchConfig {
+    /// 1D config covering `n` elements with 1024 threads per block.
+    ///
+    /// - `block_dim` = `(1024, 1, 1)`
+    /// - `grid_dim`  = `((n + 1023) / 1024, 1, 1)`
+    /// - `shared_mem_bytes` = `0`
+    pub fn for_num_elems(n: u32) -> Self {
+        const NUM_THREADS: u32 = 1024;
+
+        let num_blocks = n.div_ceil(NUM_THREADS);
+
+        Self {
+            grid: [num_blocks, 1, 1],
+            block: [NUM_THREADS, 1, 1],
+            shmem: 0,
+        }
+    }
 }

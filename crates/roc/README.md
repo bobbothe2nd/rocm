@@ -12,16 +12,12 @@ ROCm and AMD are trademarks of Advanced Micro Devices, Inc.
 
 This API is very limited and only covers a small subset of HIP and hipRTC, but no higher level libraries (e.g., hipBLAS, rocFFT, rocSOLVER).
 
-The example shown below compiles and launches a simple program:
+The example shown below compiles and launches a simple program (see [`examples/kernel_launch.rs`] for the full code):
 
 ```rust
 use roc::{
-    hip::{
-        device::Device,
-        module::LaunchShape,
-        stream::{HipStream, StreamKind},
-    },
-    hiprtc::program::{CompileOptions, Hsaco},
+    hip::device::Device,
+    hiprtc::compile,
 };
 
 const SRC: &str = r#"
@@ -40,52 +36,31 @@ const B_VAL: f32 = 2.0;
 let dev = Device::current().unwrap();
 let arch = dev.gfx_version().unwrap();
 
-let opts = CompileOptions {
-    opt_level: Some(3),
-    fast_math: Some(true),
-    name: Some(c"vec_add"),
-    defines: &[],
-    include_paths: &[],
-    arch,
-    options: &[],
-};
-
 let func = {
-    let hsaco = Hsaco::compile(SRC, &opts).unwrap();
+    let hsaco = compile(SRC, arch).unwrap();
     let module = hsaco.load().unwrap();
     module.get_func("vec_add").unwrap()
 };
 
-let stream = HipStream::create(StreamKind::Default).unwrap();
-
-let mut out = stream.alloc_unified::<f32>(LEN, true).unwrap();
-let mut a = stream.alloc::<f32>(LEN).unwrap();
-let mut b = stream.alloc::<f32>(LEN).unwrap();
-
-a.memset_async(A_VAL).unwrap();
-b.memset_async(B_VAL).unwrap();
-
-let mut n = LEN as i32;
-
-let mut args = [
-    (&raw mut out).cast(),
-    (&raw mut a).cast(),
-    (&raw mut b).cast(),
-    (&raw mut n).cast(),
-];
-
-let conf = LaunchShape {
-    grid: [LEN.div_ceil(128) as u32, 1, 1],
-    block: [128, 1, 1],
-};
-
-unsafe {
-    stream.launch(&func, &mut args, conf).unwrap();
-}
-
-stream.sync().unwrap();
-
-for val in out.as_slice() {
-    assert_eq!(*val, A_VAL + B_VAL);
-}
+// allocate slices, launch kernel, validate output
 ```
+
+## Version Matrix
+
+ROCm versions are automatically detected.
+
+## Dynamic Loading vs Static Linking
+
+The API is the same regardless of whether you use dynamic loading or static linking, but the functionality is different. If building for a generic target, use dynamic loading. If running on the build machine, static linking is faster.
+
+|                          | Dynamic | Static |
+|--------------------------|---------|--------|
+| Runtime Checks           | Y       | N      |
+| Portable Across Hardware | Y       | N      |
+| Compile-Time Linking     | N       | Y      |
+
+To enable dynamic loading, enable the cargo feature `dynamic-loading`. It has no effect on the API.
+
+### Linker Errors
+
+When using static linking, a linker error may occur when a function is linked which is not available in the installed ROCm version. Most likely, this is a result of a function being removed in a recent ROCm release or an incorrect feature check.

@@ -1,10 +1,9 @@
 use roc::{
     hip::{
         device::Device,
-        module::LaunchShape,
+        module::LaunchConfig,
         stream::{HipStream, StreamKind},
-    },
-    hiprtc::program::{CompileOptions, Hsaco},
+    }, hiprtc::compile,
 };
 
 const SRC: &str = r#"
@@ -24,18 +23,8 @@ fn main() {
     let dev = Device::current().unwrap();
     let arch = dev.gfx_version().unwrap();
 
-    let opts = CompileOptions {
-        opt_level: Some(3),
-        fast_math: Some(true),
-        name: Some(c"vec_add"),
-        defines: &[],
-        include_paths: &[],
-        arch,
-        options: &[],
-    };
-
     let func = {
-        let hsaco = Hsaco::compile(SRC, &opts).unwrap();
+        let hsaco = compile(SRC, arch).unwrap();
         let module = hsaco.load().unwrap();
         module.get_func("vec_add").unwrap()
     };
@@ -58,9 +47,10 @@ fn main() {
         (&raw mut n).cast(),
     ];
 
-    let conf = LaunchShape {
+    let conf = LaunchConfig {
         grid: [LEN.div_ceil(128) as u32, 1, 1],
         block: [128, 1, 1],
+        shmem: 0,
     };
 
     unsafe {
