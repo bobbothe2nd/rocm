@@ -62,7 +62,7 @@ The API is the same regardless of whether you use dynamic loading or static link
 
 To enable dynamic loading, enable the cargo feature `dynamic-loading`. It has no effect on the API.
 
-When using static linking, all functions are just `extern "C"` functions with some compile-time ROCm version checks when applicable.
+When using static linking, all ROCm functions are just FFI functions with some compile-time ROCm version checks when applicable.
 
 ### Linker Errors
 
@@ -76,6 +76,12 @@ This crate tries to assume as little about the target as possible.
 - `hipGetDeviceProperties` and `hipChooseDevice` are only correct where `hipDeviceProp_tR0600` == `hipDeviceProp_t` (!`hipDeviceProp_tR0000`)
 
 These should always be true.
+
+## Similar Crates
+
+### `rocmrc`
+
+By far the closest crate, providing similar ROCm bindings and safe abstraction. A superset of this crate, combining it with `roc` could recreate this functionality.
 
 ## Maintenance
 

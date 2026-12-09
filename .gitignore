@@ -1,6 +1,4 @@
 /target
-/copy.ps1
-/list.sh
+/utils
 /Cargo.lock
-/bindgen.ps1
 /bindings
