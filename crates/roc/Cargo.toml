@@ -9,6 +9,29 @@ documentation = "https://docs.rs/crate/roc/latest"
 keywords = ["gpu", "hip", "rocm", "rocfft", "rocblas"]
 categories = ["hardware-support"]
 
+[package.metadata.docs.rs]
+features = [
+    "dynamic-loading",
+    "half",
+    "hip",
+    "hiprtc",
+    "hipblas",
+    "hipblaslt",
+    "hipfft",
+    "hiptensor",
+    "hiprand",
+    "roctx",
+    "rccl",
+    "hipfile",
+    "hipsparselt",
+    "hipsolver",
+    "hipsparse",
+    "rocblas",
+    "rocsolver",
+    "miopen",
+    "rocprofiler",
+]
+
 [dependencies]
 bitflags = { version = "2", optional = true }
 log = { version = "0.4", optional = true }
@@ -29,6 +52,7 @@ rocm-build = { path = "../rocm-build", version = "0.3.3" }
 
 [features]
 default = ["hiprtc", "dynamic-loading", "stable_auto"]
+
 # ROCm libraries
 hip = ["rocm-sys/hip", "dep:bitflags"]
 hiprtc = ["rocm-sys/hiprtc", "hip"]
@@ -42,6 +66,10 @@ hipsolver = ["rocm-sys/hipsolver", "hip"]
 hipsparse = ["rocm-sys/hipsparse", "hip"]
 hipsparselt = ["rocm-sys/hipsparselt", "hipsparse"]
 hiptensor = ["rocm-sys/hiptensor", "hip"]
+hipfile = ["rocm-sys/hipfile", "hip"]
+
+roctx = ["rocm-sys/roctx"]
+rccl = ["rocm-sys/rocalution", "hip"]
 
 rocalution = ["rocm-sys/rocalution", "hip"]
 rocblas = ["rocm-sys/rocblas", "hip", "blas"]

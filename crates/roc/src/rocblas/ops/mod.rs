@@ -29,8 +29,8 @@ impl RocblasHandle {
             Sord::map(&sord)?;
         }
 
+        #[cfg(feature = "ilp64")]
         if n > BUF_MAX {
-            #[cfg(feature = "ilp64")]
             unsafe {
                 self.blas_asum_64(x.len() as u64, x.as_ptr(), 1, Sord::as_mut_ptr(&mut sord))?;
             }
@@ -38,6 +38,10 @@ impl RocblasHandle {
             unsafe {
                 self.blas_asum(x.len() as u32, x.as_ptr(), 1, Sord::as_mut_ptr(&mut sord))?;
             }
+        }
+        #[cfg(not(feature = "ilp64"))]
+        unsafe {
+            self.blas_asum(x.len() as u32, x.as_ptr(), 1, Sord::as_mut_ptr(&mut sord))?;
         }
 
         sync_ret_if_err!(self.stream, sord.inner.event.record(&self.stream, None));

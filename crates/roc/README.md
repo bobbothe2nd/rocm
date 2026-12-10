@@ -12,7 +12,7 @@ ROCm and AMD are trademarks of Advanced Micro Devices, Inc.
 
 This API is very limited and only covers a small subset of HIP and hipRTC, but no higher level libraries (e.g., hipBLAS, rocFFT, rocSOLVER).
 
-The example shown below compiles and launches a simple program (see [`examples/kernel_launch.rs`] for the full code):
+The example shown below compiles and launches a simple program (see [`examples/kernel_launch`](examples/kernel_launch.rs) for the full code):
 
 ```rust
 use roc::{
@@ -48,6 +48,11 @@ let func = {
 ## Version Matrix
 
 ROCm versions are automatically detected.
+
+| Library | Support |
+|---------|---------|
+| HIP     | 17.7    |
+| rocBLAS | 0.5.8   |
 
 ## Dynamic Loading vs Static Linking
 

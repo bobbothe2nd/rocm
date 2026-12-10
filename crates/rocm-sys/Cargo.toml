@@ -31,6 +31,10 @@ hipsolver = ["hip"]
 hipsparse = ["hip"]
 hipsparselt = ["hipsparse"]
 hiptensor = ["hip"]
+hipfile = ["hip"]
+
+rccl = ["hip"]
+roctx = []
 
 rocalution = ["hip"]
 rocblas = ["hip"]
