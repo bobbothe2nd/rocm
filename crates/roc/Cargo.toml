@@ -61,14 +61,13 @@ hipblas = ["rocm-sys/hipblas", "hip", "blas"]
 hipblaslt = ["rocm-sys/hipblaslt", "hipblas"]
 hipdnn = ["rocm-sys/hipdnn", "hip"]
 hipfft = ["rocm-sys/hipfft", "hip", "fft"]
+hipfile = ["rocm-sys/hipfile", "hip"]
 hiprand = ["rocm-sys/hiprand", "hip"]
 hipsolver = ["rocm-sys/hipsolver", "hip"]
 hipsparse = ["rocm-sys/hipsparse", "hip"]
 hipsparselt = ["rocm-sys/hipsparselt", "hipsparse"]
 hiptensor = ["rocm-sys/hiptensor", "hip"]
-hipfile = ["rocm-sys/hipfile", "hip"]
 
-roctx = ["rocm-sys/roctx"]
 rccl = ["rocm-sys/rocalution", "hip"]
 
 rocalution = ["rocm-sys/rocalution", "hip"]
@@ -77,6 +76,7 @@ rocfft = ["rocm-sys/rocfft", "hip", "fft"]
 rocrand = ["rocm-sys/rocrand", "hip"]
 rocsolver = ["rocm-sys/rocsolver", "hip"]
 rocsparse = ["rocm-sys/rocsparse", "hip"]
+roctx = ["rocm-sys/roctx"]
 
 miopen = ["rocm-sys/miopen", "hip"]
 

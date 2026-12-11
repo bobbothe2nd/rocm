@@ -127,14 +127,16 @@ pub fn check_cfg() {
 
     println!("cargo:rustc-check-cfg=cfg(hipblas)");
     println!("cargo:rustc-check-cfg=cfg(hipblaslt)");
-    println!("cargo:rustc-check-cfg=cfg(hipcub)");
     println!("cargo:rustc-check-cfg=cfg(hipdnn)");
     println!("cargo:rustc-check-cfg=cfg(hipfft)");
+    println!("cargo:rustc-check-cfg=cfg(hipfile)");
     println!("cargo:rustc-check-cfg=cfg(hiprand)");
     println!("cargo:rustc-check-cfg=cfg(hipsolver)");
     println!("cargo:rustc-check-cfg=cfg(hipsparse)");
     println!("cargo:rustc-check-cfg=cfg(hipsparselt)");
     println!("cargo:rustc-check-cfg=cfg(hiptensor)");
+
+    println!("cargo:rustc-check-cfg=cfg(rccl)");
 
     println!("cargo:rustc-check-cfg=cfg(rocalution)");
     println!("cargo:rustc-check-cfg=cfg(rocblas)");
@@ -142,7 +144,7 @@ pub fn check_cfg() {
     println!("cargo:rustc-check-cfg=cfg(rocrand)");
     println!("cargo:rustc-check-cfg=cfg(rocsolver)");
     println!("cargo:rustc-check-cfg=cfg(rocsparse)");
-    println!("cargo:rustc-check-cfg=cfg(rocwmma)");
+    println!("cargo:rustc-check-cfg=cfg(roctx)");
 
     println!("cargo:rustc-check-cfg=cfg(miopen)");
 

@@ -18,6 +18,22 @@ stable_auto = { version = "0.4", optional = true }
 rocm-build = { path = "../rocm-build", version = "0.3.3" }
 
 [features]
+default = [
+    "rccl",
+    "roctx",
+    "hipfile",
+    "hiprand",
+    "hipsolver",
+    "hipsparse",
+    "hipsparselt",
+    "hiptensor",
+    "hipdnn",
+    "rocalution",
+    "rocrand",
+    "rocsolver",
+    "rocsparse",
+]
+
 # configure included libraries
 hip = []
 hiprtc = ["hip"]
@@ -26,15 +42,14 @@ hipblas = ["hip"]
 hipblaslt = ["hipblas"]
 hipdnn = ["hip"]
 hipfft = ["hip"]
+hipfile = ["hip"]
 hiprand = ["hip"]
 hipsolver = ["hip"]
 hipsparse = ["hip"]
 hipsparselt = ["hipsparse"]
 hiptensor = ["hip"]
-hipfile = ["hip"]
 
 rccl = ["hip"]
-roctx = []
 
 rocalution = ["hip"]
 rocblas = ["hip"]
@@ -42,6 +57,7 @@ rocfft = ["hip"]
 rocrand = ["hip"]
 rocsolver = ["hip"]
 rocsparse = ["hip"]
+roctx = []
 
 miopen = ["hip"]
 

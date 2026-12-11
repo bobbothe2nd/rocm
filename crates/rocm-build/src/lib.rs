@@ -31,11 +31,14 @@ macro_rules! build {
         build!(@component roots $([$link])? "hipblaslt");
         build!(@component roots $([$link])? "hipdnn");
         build!(@component roots $([$link])? "hipfft");
+        build!(@component roots $([$link])? "hipfile");
         build!(@component roots $([$link])? "hiprand");
         build!(@component roots $([$link])? "hipsolver");
         build!(@component roots $([$link])? "hipsparse");
         build!(@component roots $([$link])? "hipsparselt");
         build!(@component roots $([$link])? "hiptensor");
+
+        build!(@component roots $([$link])? "rccl");
 
         build!(@component roots $([$link])? "rocalution");
         build!(@component roots $([$link])? "rocblas");
@@ -43,6 +46,7 @@ macro_rules! build {
         build!(@component roots $([$link])? "rocrand");
         build!(@component roots $([$link])? "rocsolver");
         build!(@component roots $([$link])? "rocsparse");
+        build!(@component roots $([$link])? "roctx" "roctx64");
 
         build!(@component roots $([$link])? "miopen" "MIOpen");
 

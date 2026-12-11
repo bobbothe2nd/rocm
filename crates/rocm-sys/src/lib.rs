@@ -24,11 +24,20 @@ pub mod hipblas;
 pub mod hipblaslt;
 #[cfg(all(feature = "hipfft", any(feature = "dynamic-loading", hipfft)))]
 pub mod hipfft;
+#[cfg(all(feature = "hipfile", any(feature = "dynamic-loading", hipfile)))]
+pub mod hipfile;
+#[cfg(all(feature = "hipdnn", any(feature = "dynamic-loading", hipdnn)))]
+pub mod hipdnn;
+
+#[cfg(all(feature = "rccl", any(feature = "dynamic-loading", rccl)))]
+pub mod rccl;
 
 #[cfg(all(feature = "rocblas", any(feature = "dynamic-loading", rocblas)))]
 pub mod rocblas;
 #[cfg(all(feature = "rocfft", any(feature = "dynamic-loading", rocfft)))]
 pub mod rocfft;
+#[cfg(all(feature = "roctx", any(feature = "dynamic-loading", roctx)))]
+pub mod roctx;
 
 #[cfg(all(feature = "miopen", any(feature = "dynamic-loading", miopen)))]
 pub mod miopen;
