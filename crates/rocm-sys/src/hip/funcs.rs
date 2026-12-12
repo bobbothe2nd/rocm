@@ -106,7 +106,6 @@ rocm_include::link! {
         int device,
     );
 
-    /// assumes hipDeviceProp_t=hipDeviceProp_t
     hipError_t hipGetDeviceProperties(
         *mut hipDeviceProp_t prop,
         int deviceId,
@@ -167,7 +166,11 @@ rocm_include::link! {
     );
     */
 
-    /// assumes hipDeviceProp_t=hipDeviceProp_tR0600 for HIP ^6.0
+    hipError_t hipChooseDeviceR0600(
+        *mut int device,
+        *const hipDeviceProp_tR0600 prop,
+    );
+
     hipError_t hipChooseDevice(
         *mut int device,
         *const hipDeviceProp_t prop,

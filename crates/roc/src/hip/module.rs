@@ -162,17 +162,19 @@ impl Func {
     ) -> Result<LaunchConfig, HipError> {
         match flags {
             None => unsafe {
-                wrap_sys_res!(|conf: LaunchConfig| hipModuleOccupancyMaxPotentialBlockSize(
-                    conf.as_mut_ptr()
-                        .byte_add(offset_of!(LaunchConfig, grid))
-                        .cast(),
-                    conf.as_mut_ptr()
-                        .byte_add(offset_of!(LaunchConfig, block))
-                        .cast(),
-                    self.raw,
-                    dynamic_smem_bytes,
-                    block_size,
-                ))
+                wrap_sys_res!(
+                    |conf: LaunchConfig| hipModuleOccupancyMaxPotentialBlockSize(
+                        conf.as_mut_ptr()
+                            .byte_add(offset_of!(LaunchConfig, grid))
+                            .cast(),
+                        conf.as_mut_ptr()
+                            .byte_add(offset_of!(LaunchConfig, block))
+                            .cast(),
+                        self.raw,
+                        dynamic_smem_bytes,
+                        block_size,
+                    )
+                )
             },
             Some(flags) => unsafe {
                 wrap_sys_res!(

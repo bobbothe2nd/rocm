@@ -1,6 +1,7 @@
 use alloc::sync::Arc;
 use rocm_sys::rocblas::{
-    rocblas_create_handle, rocblas_get_pointer_mode, rocblas_handle, rocblas_pointer_mode, rocblas_set_pointer_mode, rocblas_set_stream, rocblas_status,
+    rocblas_create_handle, rocblas_get_pointer_mode, rocblas_handle, rocblas_pointer_mode,
+    rocblas_set_pointer_mode, rocblas_set_stream, rocblas_status,
 };
 
 use crate::{aux::RocHandle, hip::stream::HipStream};
@@ -57,12 +58,22 @@ impl RocblasHandle {
 
     #[inline(always)]
     pub fn set_pointer_mode(&self, ptr_mode: RocblasPtrMode) -> Result<(), RocblasError> {
-        unsafe { try_err!(rocblas_set_pointer_mode(self.raw, ptr_mode.as_raw()), Ok(())) }
+        unsafe {
+            try_err!(
+                rocblas_set_pointer_mode(self.raw, ptr_mode.as_raw()),
+                Ok(())
+            )
+        }
     }
 
     #[inline(always)]
     pub fn get_pointer_mode(&self) -> Result<RocblasPtrMode, RocblasError> {
-        unsafe { wrap_sys_res!(|ptr_mode: RocblasPtrMode| rocblas_get_pointer_mode(self.raw, ptr_mode.as_mut_ptr().cast())) }
+        unsafe {
+            wrap_sys_res!(|ptr_mode: RocblasPtrMode| rocblas_get_pointer_mode(
+                self.raw,
+                ptr_mode.as_mut_ptr().cast()
+            ))
+        }
     }
 }
 

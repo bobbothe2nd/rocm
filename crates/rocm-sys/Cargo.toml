@@ -17,11 +17,18 @@ stable_auto = { version = "0.4", optional = true }
 [build-dependencies]
 rocm-build = { path = "../rocm-build", version = "0.3.3" }
 rocm-include = { path = "../rocm-include", version = "0.5" }
+briny-env = "0.1"
 
 [features]
 default = [
     "rccl",
-    "roctx",
+    # "roctx",
+    "hipblas",
+    "hipblaslt",
+    # "rocfft",
+    # "hipfft",
+    # "rocblas",
+    # "miopen",
     "hipfile",
     "hiprand",
     "hipsolver",
@@ -37,9 +44,9 @@ default = [
 ]
 
 # ROCm versions
-"rocm-dynamic" = []
-"rocm-host" = []
-"rocm-latest" = []
+rocm-dynamic = []
+rocm-host = []
+rocm-latest = []
 
 "rocm-5.0" = []
 "rocm-5.1" = []

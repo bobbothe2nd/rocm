@@ -86,12 +86,14 @@ If the shared library is present on the system under a different name than one o
                     ) -> $(*$ret_mut)* $ret;
                     if !*$lib::HAS_ROCMLIB { return; }
                     let f: F = unsafe {
-                        #[cfg(rocm_ver = "dyn")]
-                        {
-                            let ver = ::rocm_include::ver::ROCM_VERSION.expect("failed to get HIP version");
-                            let min_ver = ::rocm_include::ver::Version { major: $major_version, minor: $minor_version };
-                            assert!(ver >= min_ver, ::core::concat!(::core::stringify!($name), " requires ", $lib_str, " version ^", ::core::stringify!($major_version), ".", ::core::stringify!($minor_version), ", found {}"), ver);
-                        }
+                        $(
+                            #[cfg(rocm_ver = "dyn")]
+                            {
+                                let ver = ::rocm_include::ver::ROCM_VERSION.expect("failed to get HIP version");
+                                let min_ver = ::rocm_include::ver::Version { major: $major_version, minor: $minor_version };
+                                assert!(ver >= min_ver, ::core::concat!(::core::stringify!($name), " requires ", $lib_str, " version ^", ::core::stringify!($major_version), ".", ::core::stringify!($minor_version), ", found {}"), ver);
+                            }
+                        )?
                         *$lib.get::<F>(::core::stringify!($name)).unwrap()
                     };
                     let _ = ::core::hint::black_box(f);

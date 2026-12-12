@@ -82,12 +82,7 @@ is_lib_present!(
     rocm_sys::is_roctx64_present,
     is_roctx_present
 );
-is_lib_present!(
-    rccl,
-    "rccl",
-    rocm_sys::is_rccl_present,
-    is_rccl_present
-);
+is_lib_present!(rccl, "rccl", rocm_sys::is_rccl_present, is_rccl_present);
 is_lib_present!(
     miopen,
     "miopen",

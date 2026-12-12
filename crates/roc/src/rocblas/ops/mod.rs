@@ -1,9 +1,15 @@
 use core::{cell::UnsafeCell, mem::MaybeUninit};
 
 use crate::{
-    aux::BUF_MAX, blas::Asum, hip::{
-        DevRepr, DevWrRepr, event::HipEvent, memory::{DevPtr, EventSync}, sord::Sord,
-    }, rocblas::{RocblasError, RocblasHandle, RocblasPtrMode},
+    aux::BUF_MAX,
+    blas::Asum,
+    hip::{
+        DevRepr, DevWrRepr,
+        event::HipEvent,
+        memory::{DevPtr, EventSync},
+        sord::Sord,
+    },
+    rocblas::{RocblasError, RocblasHandle, RocblasPtrMode},
 };
 
 mod asum;
@@ -23,7 +29,8 @@ impl RocblasHandle {
         }
 
         let event = HipEvent::create(None)?;
-        let mut sord = unsafe { Sord::new_async(UnsafeCell::new(MaybeUninit::<Y>::uninit()), event) };
+        let mut sord =
+            unsafe { Sord::new_async(UnsafeCell::new(MaybeUninit::<Y>::uninit()), event) };
 
         if self.get_pointer_mode()? == RocblasPtrMode::Dev {
             Sord::map(&sord)?;

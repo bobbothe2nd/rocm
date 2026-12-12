@@ -1,5 +1,7 @@
 use core::{
-    fmt::Debug, mem::{ManuallyDrop, transmute}, ptr::null_mut,
+    fmt::Debug,
+    mem::{ManuallyDrop, transmute},
+    ptr::null_mut,
 };
 
 use bitflags::bitflags;

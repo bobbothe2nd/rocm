@@ -8,7 +8,7 @@ pub struct miopenHandle {
     pub _address: u8,
 }
 pub type miopenHandle_t = *mut miopenHandle;
-    impl miopenStatus_t {
+impl miopenStatus_t {
     pub const miopenStatus_t_miopenStatusSuccess: miopenStatus_t = miopenStatus_t(0);
     pub const miopenStatus_t_miopenStatusNotInitialized: miopenStatus_t = miopenStatus_t(1);
     pub const miopenStatus_t_miopenStatusInvalidValue: miopenStatus_t = miopenStatus_t(2);

@@ -22,12 +22,12 @@ pub mod hiprtc;
 pub mod hipblas;
 #[cfg(all(feature = "hipblaslt", any(feature = "dynamic-loading", hipblaslt)))]
 pub mod hipblaslt;
+#[cfg(all(feature = "hipdnn", any(feature = "dynamic-loading", hipdnn)))]
+pub mod hipdnn;
 #[cfg(all(feature = "hipfft", any(feature = "dynamic-loading", hipfft)))]
 pub mod hipfft;
 #[cfg(all(feature = "hipfile", any(feature = "dynamic-loading", hipfile)))]
 pub mod hipfile;
-#[cfg(all(feature = "hipdnn", any(feature = "dynamic-loading", hipdnn)))]
-pub mod hipdnn;
 
 #[cfg(all(feature = "rccl", any(feature = "dynamic-loading", rccl)))]
 pub mod rccl;
@@ -92,12 +92,12 @@ pub fn is_rccl_present() -> bool {
     rccl::rccl::is_rocm_lib_present()
 }
 
-#[cfg(all(feature = "hipfile", feature = "dynamic-loading"))]
+#[cfg(all(feature = "roctx", feature = "dynamic-loading"))]
 pub fn is_roctx64_present() -> bool {
     roctx::roctx64::is_rocm_lib_present()
 }
 
-#[cfg(all(feature = "rocfft", feature = "dynamic-loading"))]
+#[cfg(all(feature = "miopen", feature = "dynamic-loading"))]
 pub fn is_miopen_present() -> bool {
     miopen::MIOpen::is_rocm_lib_present()
 }

@@ -1,8 +1,8 @@
 use crate::hip::{hipDeviceArch_t, hipUUID};
 
-#[cfg(any(rocm_ver_since = "6.0", feature = "dynamic-loading"))]
+#[cfg(rocm_ver_since = "6.0")]
 pub type hipDeviceProp_t = hipDeviceProp_tR0600;
-#[cfg(not(any(rocm_ver_since = "6.0", feature = "dynamic-loading")))]
+#[cfg(not(rocm_ver_since = "6.0"))]
 pub type hipDeviceProp_t = hipDeviceProp_tR0000;
 
 #[repr(C)]

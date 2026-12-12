@@ -9,7 +9,7 @@ use rocm_sys::hip::{
     hipDevice_t, hipDeviceAttribute_t, hipDeviceGetAttribute, hipDeviceGetDefaultMemPool,
     hipDeviceGetLimit, hipDeviceGetMemPool, hipDeviceProp_t, hipDeviceReset, hipDeviceSetLimit,
     hipDeviceSynchronize, hipGetDevice, hipGetDeviceCount, hipGetDeviceFlags,
-    hipGetDevicePropertiesR0600, hipLimit_t, hipMemPool_t, hipSetDevice, hipSetDeviceFlags,
+    hipGetDeviceProperties, hipLimit_t, hipMemPool_t, hipSetDevice, hipSetDeviceFlags,
 };
 
 use crate::{
@@ -135,7 +135,7 @@ impl Device {
 
     /// Gets properties of the device
     pub fn properties(self) -> Result<DeviceProp, HipError> {
-        unsafe { wrap_sys_res!(|prop| hipGetDevicePropertiesR0600(prop.as_mut_ptr(), self.dev)) }
+        unsafe { wrap_sys_res!(|prop| hipGetDeviceProperties(prop.as_mut_ptr(), self.dev)) }
     }
 
     /// Gets the GFX/GCN architecture name.

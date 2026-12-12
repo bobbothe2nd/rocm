@@ -3,7 +3,8 @@ use roc::{
         device::Device,
         module::LaunchConfig,
         stream::{HipStream, StreamKind},
-    }, hiprtc::compile,
+    },
+    hiprtc::compile,
 };
 
 const SRC: &str = r#"

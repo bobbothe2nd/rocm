@@ -1,5 +1,5 @@
-use std::env::var_os;
 use rocm_include::ver::{KNOWN_ROCM_VERSIONS, Version};
+use std::env::var_os;
 
 pub mod link;
 
@@ -85,11 +85,12 @@ pub fn build_version_cfg_link() {
     build!(_link);
 
     if let Some(ver) = rocm_version_from_features() {
-        if ver == (Version {
-            major: 0,
-            minor: 0,
-        }) {
-            println!("cargo:rustc-cfg=rocm_ver=dyn");
+        if ver == (Version { major: 0, minor: 0 }) {
+            println!("cargo:rustc-cfg=rocm_ver=\"dyn\"");
+
+            crate::cfg_since("rocm_ver", ver, ::rocm_include::ver::KNOWN_ROCM_VERSIONS);
+
+            return;
         }
 
         crate::cfg_version("rocm_ver", ver, ::rocm_include::ver::KNOWN_ROCM_VERSIONS);
@@ -98,11 +99,12 @@ pub fn build_version_cfg_link() {
 
 fn cfg_version(cfg: &str, ver: Version, known: &[&str]) {
     println!("cargo:rustc-cfg={cfg}={ver}");
+    cfg_since(cfg, ver, known);
+}
+
+fn cfg_since(cfg: &str, ver: Version, known: &[&str]) {
     let formatted = format!("{}.{}", ver.major, ver.minor);
-    if let Some(index) = known
-        .iter()
-        .position(|x| *x == formatted.as_str())
-    {
+    if let Some(index) = known.iter().position(|x| *x == formatted.as_str()) {
         for ver in &known[index..] {
             println!("cargo:rustc-cfg={cfg}_since={ver}");
         }
@@ -110,13 +112,8 @@ fn cfg_version(cfg: &str, ver: Version, known: &[&str]) {
 }
 
 fn rocm_version_from_features() -> Option<Version> {
-    assert_1_feature();
-
     if var_os("CARGO_FEATURE_ROCM_DYNAMIC").is_some() {
-        return Some(Version {
-            major: 0,
-            minor: 0,
-        });
+        return Some(Version { major: 0, minor: 0 });
     }
 
     if var_os("CARGO_FEATURE_ROCM_HOST").is_some() {
@@ -144,26 +141,6 @@ fn rocm_version_from_features() -> Option<Version> {
     }
 
     ver
-}
-
-fn assert_1_feature() {
-    let mut count = 0;
-
-    count += var_os("CARGO_FEATURE_ROCM_DYNAMIC").is_some() as u8;
-    count += var_os("CARGO_FEATURE_ROCM_HOST").is_some() as u8;
-    count += var_os("CARGO_FEATURE_ROCM_LATEST").is_some() as u8;
-
-    for code in KNOWN_ROCM_VERSIONS {
-        let code = code.replace('.', "_");
-
-        count += var_os(format!("CARGO_FEATURE_ROCM_{code}")).is_some() as u8;
-    }
-
-    if count == 0 {
-        println!("cargo::error=expected exactly one ROCm version feature, found none");
-    } else if count != 1 {
-        println!("cargo::error=expected exactly one ROCm version feature, found multiple");
-    }
 }
 
 rocm_include::doctest!(readme: "../README.md");

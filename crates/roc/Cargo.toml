@@ -53,6 +53,32 @@ rocm-build = { path = "../rocm-build", version = "0.3.3" }
 [features]
 default = ["hiprtc", "dynamic-loading", "stable_auto"]
 
+# ROCm versions
+rocm-dynamic = ["rocm-sys/rocm-dynamic"]
+rocm-host = ["rocm-sys/rocm-host"]
+rocm-latest = ["rocm-sys/rocm-latest"]
+
+"rocm-5.0" = ["rocm-sys/rocm-5.0"]
+"rocm-5.1" = ["rocm-sys/rocm-5.1"]
+"rocm-5.2" = ["rocm-sys/rocm-5.2"]
+"rocm-5.3" = ["rocm-sys/rocm-5.3"]
+"rocm-5.4" = ["rocm-sys/rocm-5.4"]
+"rocm-5.5" = ["rocm-sys/rocm-5.5"]
+"rocm-5.6" = ["rocm-sys/rocm-5.6"]
+"rocm-5.7" = ["rocm-sys/rocm-5.7"]
+"rocm-6.0" = ["rocm-sys/rocm-6.0"]
+"rocm-6.1" = ["rocm-sys/rocm-6.1"]
+"rocm-6.2" = ["rocm-sys/rocm-6.2"]
+"rocm-6.3" = ["rocm-sys/rocm-6.3"]
+"rocm-6.4" = ["rocm-sys/rocm-6.4"]
+"rocm-7.0" = ["rocm-sys/rocm-7.0"]
+"rocm-7.1" = ["rocm-sys/rocm-7.1"]
+"rocm-7.2" = ["rocm-sys/rocm-7.2"]
+"rocm-7.14" = ["rocm-sys/rocm-7.14"]
+"rocm-10.0" = ["rocm-sys/rocm-10.0"]
+"rocm-10.1" = ["rocm-sys/rocm-10.1"]
+"rocm-10.2" = ["rocm-sys/rocm-10.2"]
+
 # ROCm libraries
 hip = ["rocm-sys/hip", "dep:bitflags"]
 hiprtc = ["rocm-sys/hiprtc", "hip"]

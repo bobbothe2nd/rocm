@@ -1,7 +1,10 @@
 #![allow(clippy::partialeq_ne_impl)]
 
 use core::{
-    cell::{Cell, UnsafeCell}, fmt::{Debug, Display}, mem::MaybeUninit, ops::{Deref, DerefMut},
+    cell::{Cell, UnsafeCell},
+    fmt::{Debug, Display},
+    mem::MaybeUninit,
+    ops::{Deref, DerefMut},
 };
 
 use alloc::{boxed::Box, fmt};
@@ -145,13 +148,7 @@ impl<T: DevRepr> Sord<T> {
 
     pub fn map(this: &Self) -> Result<(), HipError> {
         if !this.inner.mapped.get() {
-            try_err!(unsafe {
-                hipHostRegister(
-                    this.inner.inner.get().cast(),
-                    size_of::<T>(),
-                    0,
-                )
-            });
+            try_err!(unsafe { hipHostRegister(this.inner.inner.get().cast(), size_of::<T>(), 0,) });
 
             this.inner.mapped.set(true);
         }
@@ -217,7 +214,7 @@ impl<T: DevRepr> Sord<T> {
     }
 
     pub fn dbg(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result
-    where 
+    where
         T: Debug,
     {
         f.debug_struct("Sord")

@@ -51,7 +51,7 @@ let func = {
 
 ## Version Matrix
 
-ROCm versions are automatically detected.
+ROCm versions are automatically detected if `rocm-dyn` or `rocm-host`. `rocm-dyn` detects ROCm on the target (requires `dynamic-loading`) while `rocm-host` detects it on the build machine.
 
 | Library | Support |
 |---------|---------|

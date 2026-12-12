@@ -43,19 +43,19 @@ use ::bitflags;
 #[cfg(feature = "half")]
 #[expect(unused_imports)]
 use ::half;
+#[cfg(feature = "log")]
+#[expect(unused_imports)]
+use ::log;
 #[cfg(feature = "lowp")]
 #[expect(unused_imports)]
 use ::lowp;
 #[cfg(feature = "stable_auto")]
 #[expect(unused_imports)]
 use ::stable_auto;
-#[cfg(feature = "log")]
-#[expect(unused_imports)]
-use ::log;
 
-#[cfg(windows)]
-#[expect(unused_imports)]
-use ::windows_sys;
 #[cfg(unix)]
 #[expect(unused_imports)]
 use ::libc;
+#[cfg(windows)]
+#[expect(unused_imports)]
+use ::windows_sys;

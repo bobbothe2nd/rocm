@@ -1,8 +1,8 @@
 #![cfg_attr(not(feature = "std"), no_std)]
 
-pub mod link;
 pub mod cparse;
 pub mod ctype;
+pub mod link;
 pub mod test;
 pub mod ver;
 

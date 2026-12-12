@@ -153,6 +153,7 @@ pub fn check_cfg() {
         .map(|ver| format!("\"{ver}\""))
         .collect::<Vec<_>>()
         .join(", ");
+    println!("cargo:rustc-check-cfg=cfg(rocm_ver, values(\"dyn\"))");
     println!("cargo:rustc-check-cfg=cfg(rocm_ver, values({rocm_ver}))");
     println!("cargo:rustc-check-cfg=cfg(rocm_ver_since, values({rocm_ver}))");
 }

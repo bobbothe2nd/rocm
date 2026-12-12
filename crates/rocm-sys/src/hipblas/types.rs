@@ -63,12 +63,16 @@ impl hipblasComputeType_t {
     /// compute will be exactly 32-bit integer precision
     pub const HIPBLAS_COMPUTE_32I_PEDANTIC: hipblasComputeType_t = hipblasComputeType_t(10);
     /// 32-bit compute using fp8 mfma instruction
+    #[cfg(rocm_ver_since = "7.0")]
     pub const HIPBLAS_COMPUTE_32F_FAST_8F_FNUZ: hipblasComputeType_t = hipblasComputeType_t(100);
     /// 32-bit compute using bf8 mfma instruction
+    #[cfg(rocm_ver_since = "7.0")]
     pub const HIPBLAS_COMPUTE_32F_FAST_8BF_FNUZ: hipblasComputeType_t = hipblasComputeType_t(101);
     /// 32-bit compute using f8bf8 mfma instruction
+    #[cfg(rocm_ver_since = "7.0")]
     pub const HIPBLAS_COMPUTE_32F_FAST_8F8BF_FNUZ: hipblasComputeType_t = hipblasComputeType_t(102);
     /// 32-bit compute using bf8f8 mfma instruction
+    #[cfg(rocm_ver_since = "7.0")]
     pub const HIPBLAS_COMPUTE_32F_FAST_8BF8F_FNUZ: hipblasComputeType_t = hipblasComputeType_t(103);
 }
 #[repr(transparent)]
