@@ -3,7 +3,7 @@ use crate::{hip::*, hipblas::*};
 use rocm_include::ctype::*;
 
 rocm_include::link! {
-    hipblaslt : "hipblaslt" : rocm_ver;
+    hipblaslt : "hipblaslt";
     dev hipblaslt_ _exists pastey::paste;
 
     hipblasStatus_t hipblasLtCreate(*mut hipblasLtHandle_t handle);

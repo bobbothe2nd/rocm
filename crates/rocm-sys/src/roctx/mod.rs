@@ -3,7 +3,7 @@ use rocm_include::ctype::*;
 pub type roctx_range_id_t = u64;
 
 rocm_include::link! {
-    roctx64 : "roctx" : rocm_ver;
+    roctx64 : "roctx";
     dev roctx_ _exists pastey::paste;
 
     rvoid roctxMarkA(*const char message);

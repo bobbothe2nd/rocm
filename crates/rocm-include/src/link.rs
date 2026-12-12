@@ -3,7 +3,7 @@
 #[cfg(feature = "std")]
 macro_rules! link {
     (
-        $lib:ident : $lib_str:literal : $cfg_ver:ident;
+        $lib:ident : $lib_str:literal;
         dev $prefix:ident $suffix:ident $paste:path;
 
         $(
@@ -51,6 +51,7 @@ If the shared library is present on the system under a different name than one o
                 $(#[$cfg_strong(feature = "deprecated")])?
                 #[deprecated = $note]
             )?
+            $(#[cfg(any(rocm_ver_since = $version_string, rocm_ver = "dyn"))])?
             pub unsafe fn $name(
                 $($arg: $(*$mut)* $arg_ty),*
             ) -> $(*$ret_mut)* $ret {
@@ -59,9 +60,12 @@ If the shared library is present on the system under a different name than one o
                 ) -> $(*$ret_mut)* $ret;
                 static SYMBOL: ::std::sync::LazyLock<F> = ::std::sync::LazyLock::new(|| unsafe {
                     $(
-                        let ver = ::rocm_include::ver::ROCM_VERSION.expect("failed to get HIP version");
-                        let min_ver = ::rocm_include::ver::Version { major: $major_version, minor: $minor_version };
-                        assert!(ver >= min_ver, ::core::concat!(::core::stringify!($name), " requires ", $lib_str, " version ^", ::core::stringify!($major_version), ".", ::core::stringify!($minor_version), ", found {}"), ver);
+                        #[cfg(rocm_ver = "dyn")]
+                        {
+                            let ver = ::rocm_include::ver::ROCM_VERSION.expect("failed to get HIP version");
+                            let min_ver = ::rocm_include::ver::Version { major: $major_version, minor: $minor_version };
+                            assert!(ver >= min_ver, ::core::concat!(::core::stringify!($name), " requires ", $lib_str, " version ^", ::core::stringify!($major_version), ".", ::core::stringify!($minor_version), ", found {}"), ver);
+                        }
                     )?
                     *$lib.get::<F>(::core::stringify!($name)).unwrap()
                 });
@@ -73,6 +77,7 @@ If the shared library is present on the system under a different name than one o
             $(#[$cfg_internal(feature = "internal")])?
             $($(#[$cfg_strong(feature = "deprecated")])?)?
             #[cfg(all(test, feature = "test_exists"))]
+            $(#[cfg(any(rocm_ver_since = $version_string, rocm_ver = "dyn"))])?
             $paste! {
                 #[test]
                 fn [<$prefix $name $suffix>]() {
@@ -81,11 +86,12 @@ If the shared library is present on the system under a different name than one o
                     ) -> $(*$ret_mut)* $ret;
                     if !*$lib::HAS_ROCMLIB { return; }
                     let f: F = unsafe {
-                        $(
-                            let Some(ver) = *::rocm_include::ver::ROCM_VERSION else { return; };
+                        #[cfg(rocm_ver = "dyn")]
+                        {
+                            let ver = ::rocm_include::ver::ROCM_VERSION.expect("failed to get HIP version");
                             let min_ver = ::rocm_include::ver::Version { major: $major_version, minor: $minor_version };
-                            if ver < min_ver { return; }
-                        )?
+                            assert!(ver >= min_ver, ::core::concat!(::core::stringify!($name), " requires ", $lib_str, " version ^", ::core::stringify!($major_version), ".", ::core::stringify!($minor_version), ", found {}"), ver);
+                        }
                         *$lib.get::<F>(::core::stringify!($name)).unwrap()
                     };
                     let _ = ::core::hint::black_box(f);
@@ -100,7 +106,7 @@ If the shared library is present on the system under a different name than one o
 #[cfg(not(feature = "std"))]
 macro_rules! link {
     (
-        $lib:ident : $lib_str:literal : $cfg_ver:ident;
+        $lib:ident : $lib_str:literal;
         dev $prefix:ident $suffix:ident $paste:path;
 
         $(
@@ -112,21 +118,21 @@ macro_rules! link {
         )*
     ) => {
         $(
+            $(
+                #[deprecated = $note]
+            )?
+            $(
+                #[doc = $docs]
+            )*
+            #[inline]
             $(#[$cfg_internal(feature = "internal")])?
-            $(#[cfg($cfg_ver = $version_string)])?
+            $(#[cfg(rocm_ver_since = $version_string)])?
             $($(#[$cfg_strong(feature = "deprecated")])?)?
             pub unsafe fn $name(
                 $($arg: $(*$mut)* $arg_ty),*
             ) -> $(*$ret_mut)* $ret {
                 #[link(name = $lib_str)]
                 unsafe extern "C" {
-                    $(
-                        #[doc = $docs]
-                    )*
-                    $(
-                        #[deprecated = $note]
-                    )?
-                    #[inline]
                     unsafe fn $name(
                         $($arg: $(*$mut)* $arg_ty),*
                     ) -> $(*$ret_mut)* $ret;
@@ -137,7 +143,7 @@ macro_rules! link {
             }
 
             $(#[$cfg_internal(feature = "internal")])?
-            $(#[cfg($cfg_ver = $version_string)])?
+            $(#[cfg(rocm_ver_since = $version_string)])?
             $($(#[$cfg_strong(feature = "deprecated")])?)?
             #[cfg(test)]
             $paste! {

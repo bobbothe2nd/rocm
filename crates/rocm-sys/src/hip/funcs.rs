@@ -2,7 +2,7 @@ use super::{prop::*, types::*};
 use rocm_include::ctype::*;
 
 rocm_include::link! {
-    amdhip64 : "amdhip64" : rocm_ver;
+    amdhip64 : "amdhip64";
     dev hip_ _exists pastey::paste;
 
     hipError_t hipInit(uint flags);

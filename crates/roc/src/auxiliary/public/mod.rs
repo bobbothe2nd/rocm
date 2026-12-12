@@ -47,10 +47,22 @@ is_lib_present!(
     is_hipblaslt_present
 );
 is_lib_present!(
+    hipdnn,
+    "hipdnn",
+    rocm_sys::is_hipdnn_present,
+    is_hipdnn_present
+);
+is_lib_present!(
     hipfft,
     "hipfft",
     rocm_sys::is_hipfft_present,
     is_hipfft_present
+);
+is_lib_present!(
+    hipfile,
+    "hipfile",
+    rocm_sys::is_hipfile_present,
+    is_hipfile_present
 );
 is_lib_present!(
     rocblas,
@@ -63,6 +75,18 @@ is_lib_present!(
     "rocfft",
     rocm_sys::is_rocfft_present,
     is_rocfft_present
+);
+is_lib_present!(
+    roctx,
+    "roctx",
+    rocm_sys::is_roctx64_present,
+    is_roctx_present
+);
+is_lib_present!(
+    rccl,
+    "rccl",
+    rocm_sys::is_rccl_present,
+    is_rccl_present
 );
 is_lib_present!(
     miopen,

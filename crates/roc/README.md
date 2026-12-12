@@ -20,6 +20,10 @@ use roc::{
     hiprtc::compile,
 };
 
+if !roc::aux::is_hip_present() {
+    return;
+}
+
 const SRC: &str = r#"
 extern "C" __global__
 void vec_add(float* out, const float* a, const float* b, int n) {

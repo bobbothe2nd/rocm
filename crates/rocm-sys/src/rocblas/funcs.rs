@@ -3,7 +3,7 @@ use crate::hip::*;
 use rocm_include::ctype::*;
 
 rocm_include::link! {
-    rocblas : "rocblas" : rocm_ver;
+    rocblas : "rocblas";
     dev rocblas_ _exists pastey::paste;
 
     rocblas_status rocblas_create_handle(*mut rocblas_handle handle);

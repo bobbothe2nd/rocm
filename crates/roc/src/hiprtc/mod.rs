@@ -47,5 +47,5 @@ pub fn compile(src: &str, arch: GfxVersion) -> Result<Hsaco, HiprtcError> {
         options: &[],
     };
 
-    Hsaco::compile(src, &opts)
+    Hsaco::compile(src, opts)
 }

@@ -154,34 +154,5 @@ pub fn check_cfg() {
         .collect::<Vec<_>>()
         .join(", ");
     println!("cargo:rustc-check-cfg=cfg(rocm_ver, values({rocm_ver}))");
-
-    /*
-    let rocblas_ver = KNOWN_ROCBLAS_VERSIONS
-        .iter()
-        .map(|ver| format!("\"{ver}\""))
-        .collect::<Vec<_>>()
-        .join(", ");
-    println!("cargo:rustc-check-cfg=cfg(rocblas_ver, values({rocblas_ver}))");
-
-    let rocfft_ver = KNOWN_ROCFFT_VERSIONS
-        .iter()
-        .map(|ver| format!("\"{ver}\""))
-        .collect::<Vec<_>>()
-        .join(", ");
-    println!("cargo:rustc-check-cfg=cfg(rocfft_ver, values({rocfft_ver}))");
-
-    let hipblas_ver = KNOWN_HIPBLAS_VERSIONS
-        .iter()
-        .map(|ver| format!("\"{ver}\""))
-        .collect::<Vec<_>>()
-        .join(", ");
-    println!("cargo:rustc-check-cfg=cfg(hipblas_ver, values({hipblas_ver}))");
-
-    let hipblaslt_ver = KNOWN_HIPBLASLT_VERSIONS
-        .iter()
-        .map(|ver| format!("\"{ver}\""))
-        .collect::<Vec<_>>()
-        .join(", ");
-    println!("cargo:rustc-check-cfg=cfg(hipblaslt_ver, values({hipblaslt_ver}))");
-    */
+    println!("cargo:rustc-check-cfg=cfg(rocm_ver_since, values({rocm_ver}))");
 }

@@ -2,7 +2,7 @@ use super::types::*;
 use rocm_include::ctype::*;
 
 rocm_include::link! {
-    rocfft : "rocfft" : rocm_ver;
+    rocfft : "rocfft";
     dev rocfft_ _exists pastey::paste;
 
     rocfft_status rocfft_setup();

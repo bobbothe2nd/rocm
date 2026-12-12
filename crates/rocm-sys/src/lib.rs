@@ -67,14 +67,34 @@ pub fn is_hipblaslt_present() -> bool {
     hipblaslt::hipblaslt::is_rocm_lib_present()
 }
 
+#[cfg(all(feature = "hipdnn", feature = "dynamic-loading"))]
+pub fn is_hipdnn_present() -> bool {
+    hipdnn::hipdnn::is_rocm_lib_present()
+}
+
 #[cfg(all(feature = "hipfft", feature = "dynamic-loading"))]
 pub fn is_hipfft_present() -> bool {
     hipfft::hipfft::is_rocm_lib_present()
 }
 
+#[cfg(all(feature = "hipfile", feature = "dynamic-loading"))]
+pub fn is_hipfile_present() -> bool {
+    hipfile::hipfile::is_rocm_lib_present()
+}
+
 #[cfg(all(feature = "rocfft", feature = "dynamic-loading"))]
 pub fn is_rocfft_present() -> bool {
     rocfft::rocfft::is_rocm_lib_present()
+}
+
+#[cfg(all(feature = "rccl", feature = "dynamic-loading"))]
+pub fn is_rccl_present() -> bool {
+    rccl::rccl::is_rocm_lib_present()
+}
+
+#[cfg(all(feature = "hipfile", feature = "dynamic-loading"))]
+pub fn is_roctx64_present() -> bool {
+    roctx::roctx64::is_rocm_lib_present()
 }
 
 #[cfg(all(feature = "rocfft", feature = "dynamic-loading"))]

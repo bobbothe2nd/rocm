@@ -2,7 +2,7 @@ use super::types::*;
 use rocm_include::ctype::*;
 
 rocm_include::link! {
-    MIOpen : "miopen" : rocm_ver;
+    MIOpen : "miopen";
     dev miopen_ _exists pastey::paste;
 
     *const void miopenGetErrorString(miopenStatus_t error);
