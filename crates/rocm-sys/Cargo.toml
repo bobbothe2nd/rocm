@@ -40,11 +40,11 @@ default = [
     "rocrand",
     "rocsolver",
     "rocsparse",
-    "rocm-dynamic",
+    "rocm-dyn",
 ]
 
 # ROCm versions
-rocm-dynamic = []
+rocm-dyn = []
 rocm-host = []
 rocm-latest = []
 
@@ -97,15 +97,17 @@ roctx = []
 miopen = ["hip"]
 
 # link options
-dynamic-loading = ["dep:libloading", "rocm-include/std", "stable_auto?/std"]
+dynamic-loading = ["dep:libloading", "rocm-include/std", "std"]
 
 # include symbols that might not be in shared library
 deprecated = []
 internal = []
 
-# auto trait derive
+# external library support
+std = ["stable_auto?/std"]
 stable_auto = ["dep:stable_auto"]
 
+# development only: NOT STABLE
 test_exists = []
 
 [[example]]

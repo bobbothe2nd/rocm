@@ -11,7 +11,7 @@ fn main() {
 
         briny_env::ft::mece_features(
             [
-                "rocm-dynamic",
+                "rocm-dyn",
                 "rocm-host",
                 "rocm-latest",
             ]
@@ -21,7 +21,7 @@ fn main() {
         );
 
         briny_env::ft::require_all(
-            "rocm-dynamic",
+            "rocm-dyn",
             ["dynamic-loading"],
             "cannot dynamically detect ROCm version at build time, try enabling dynamic loading",
         );
