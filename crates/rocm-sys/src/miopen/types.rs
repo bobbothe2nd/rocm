@@ -21,6 +21,7 @@ impl miopenStatus_t {
     pub const miopenStatus_t_miopenStatusGpuOperationsSkipped: miopenStatus_t = miopenStatus_t(9);
     pub const miopenStatus_t_miopenStatusVersionMismatch: miopenStatus_t = miopenStatus_t(10);
 }
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct miopenStatus_t(::core::ffi::c_uint);
 pub type miopenAllocatorFunction = ::std::option::Option<

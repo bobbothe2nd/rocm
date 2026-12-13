@@ -54,7 +54,7 @@ rocm-build = { path = "../rocm-build", version = "0.3.3" }
 default = ["hiprtc", "dynamic-loading", "stable_auto"]
 
 # ROCm versions
-rocm-dynamic = ["rocm-sys/rocm-dynamic"]
+rocm-dyn = ["rocm-sys/rocm-dyn"]
 rocm-host = ["rocm-sys/rocm-host"]
 rocm-latest = ["rocm-sys/rocm-latest"]
 

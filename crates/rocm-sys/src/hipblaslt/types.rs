@@ -2,6 +2,7 @@
 pub type hipblasLtFloat = f32;
 /// Structure definition for hipblasLtHalf
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct _hipblasLtHalf {
     pub data: u16,
@@ -62,6 +63,7 @@ impl hipblasLtEpilogue_t {
 #[repr(transparent)]
 /// types_module
 /// Specifies the enumeration type to set the postprocessing options for the epilogue.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipblasLtEpilogue_t(pub ::core::ffi::c_int);
 impl hipblasLtBatchMode_t {
@@ -73,6 +75,7 @@ impl hipblasLtBatchMode_t {
 #[repr(transparent)]
 /// types_module
 /// Specify the batch mode of the matrices.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipblasLtBatchMode_t(pub ::core::ffi::c_int);
 impl hipblasLtMatrixLayoutAttribute_t {
@@ -166,6 +169,7 @@ impl hipblasLtMatrixLayoutAttribute_t {
 #[repr(transparent)]
 /// types_module
 /// Specifies the attributes that define the details of the matrix.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipblasLtMatrixLayoutAttribute_t(pub ::core::ffi::c_int);
 impl hipblasLtIntegerWidth_t {
@@ -177,6 +181,7 @@ impl hipblasLtIntegerWidth_t {
 #[repr(transparent)]
 /// types_module
 /// Width of the integers in the dimension arrays of a grouped matrix layout.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipblasLtIntegerWidth_t(pub ::core::ffi::c_int);
 impl hipblasLtPointerMode_t {
@@ -191,6 +196,7 @@ impl hipblasLtPointerMode_t {
 #[repr(transparent)]
 /// types_module
 /// Pointer mode to use for alpha.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipblasLtPointerMode_t(pub ::core::ffi::c_int);
 impl hipblasLtMatmulMatrixScale_t {
@@ -269,6 +275,7 @@ impl hipblasLtMatmulMatrixScale_t {
 #[repr(transparent)]
 /// types_module
 /// Block scale mode for A and B.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipblasLtMatmulMatrixScale_t(pub ::core::ffi::c_int);
 impl hipblasLtInt4Encoding_t {
@@ -286,6 +293,7 @@ impl hipblasLtInt4Encoding_t {
 /// types_module
 /// Encoding of the int4 weights in matrix A on the w4a16 path; independent of the
 /// scale mode.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipblasLtInt4Encoding_t(pub ::core::ffi::c_int);
 impl hipblasLtStreamKTileSchedulingMode_t {
@@ -306,6 +314,7 @@ impl hipblasLtStreamKTileSchedulingMode_t {
 ///
 /// The attribute storage stays `int32_t`; values outside `{0, 1, 2}` are
 /// rejected by the setter with `HIPBLAS_STATUS_INVALID_VALUE`.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipblasLtStreamKTileSchedulingMode_t(pub ::core::ffi::c_int);
 impl hipblasLtMatmulDescAttributes_t {
@@ -402,6 +411,7 @@ impl hipblasLtMatmulDescAttributes_t {
 #[repr(transparent)]
 /// types_module
 /// Specifies the attributes that define the specifics of the matrix multiply operation.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipblasLtMatmulDescAttributes_t(pub ::core::ffi::c_int);
 impl hipblasLtMatmulPreferenceAttributes_t {
@@ -441,6 +451,7 @@ impl hipblasLtMatmulPreferenceAttributes_t {
 #[repr(transparent)]
 /// types_module
 /// This is an enumerated type used to apply algorithm search preferences while fine-tuning the heuristic function.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipblasLtMatmulPreferenceAttributes_t(pub ::core::ffi::c_int);
 impl hipblasLtOrder_t {
@@ -486,6 +497,7 @@ impl hipblasLtOrder_t {
 #[repr(transparent)]
 /// types_module
 /// Enumeration for data ordering.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipblasLtOrder_t(pub ::core::ffi::c_int);
 impl hipblasLtMatrixTransformDescAttributes_t {
@@ -513,25 +525,30 @@ impl hipblasLtMatrixTransformDescAttributes_t {
 }
 #[repr(transparent)]
 /// Matrix transform descriptor attributes to define details of the operation.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipblasLtMatrixTransformDescAttributes_t(pub ::core::ffi::c_int);
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipblasLtMatmulDescOpaque_t {
     pub data: [u64; 4usize],
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipblasLtMatrixLayoutOpaque_t {
     pub data: [u64; 4usize],
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipblasLtMatmulPreferenceOpaque_t {
     pub data: [u64; 5usize],
 }
 /// Semi-opaque descriptor for hipblasLtMatrixTransform() operation details
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipblasLtMatrixTransformDescOpaque_t {
     pub data: [u64; 8usize],
@@ -606,6 +623,7 @@ pub type hipblasLtMatmulPreference_t = *mut hipblasLtMatmulPreferenceOpaque_t;
 /// This is an opaque structure holding the description of the matrix multiplication algorithm.
 /// This structure can be trivially serialized and later restored for use with the same version of the hipBLASLt library to save compute time when selecting the right configuration again.
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct _hipblasLtMatmulAlgo_t {
     pub data: [u8; 16usize],
@@ -630,6 +648,7 @@ pub type hipblasLtMatmulAlgo_t = _hipblasLtMatmulAlgo_t;
 /// @param workspaceSize Actual size of workspace memory required.
 /// @param state Result status. The other fields are valid only if, after a call to hipblasLtMatmulAlgoGetHeuristic(), this member is set to `HIPBLAS_STATUS_SUCCESS`.
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct _hipblasLtMatmulHeuristicResult_t {
     /// Algo struct

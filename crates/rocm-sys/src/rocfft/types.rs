@@ -1,4 +1,5 @@
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug)]
 pub struct rocfft_plan_t {
     _unused: [u8; 0],
@@ -6,6 +7,7 @@ pub struct rocfft_plan_t {
 /// Pointer type to plan structure\n  This type is used to declare a plan handle that can be initialized\n with ::rocfft_plan_create.
 pub type rocfft_plan = *mut rocfft_plan_t;
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug)]
 pub struct rocfft_plan_description_t {
     _unused: [u8; 0],
@@ -13,6 +15,7 @@ pub struct rocfft_plan_description_t {
 /// Pointer type to plan description structure\n  This type is used to declare a plan description handle that can be\n initialized with ::rocfft_plan_description_create.
 pub type rocfft_plan_description = *mut rocfft_plan_description_t;
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug)]
 pub struct rocfft_execution_info_t {
     _unused: [u8; 0],
@@ -20,6 +23,7 @@ pub struct rocfft_execution_info_t {
 /// Pointer type to execution info structure\n  This type is used to declare an execution info handle that can be\n initialized with ::rocfft_execution_info_create.
 pub type rocfft_execution_info = *mut rocfft_execution_info_t;
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug)]
 pub struct rocfft_field_t {
     _unused: [u8; 0],
@@ -27,6 +31,7 @@ pub struct rocfft_field_t {
 /// Pointer type to a rocFFT field structure.\n\n  rocFFT fields are used to hold data decomposition information which is then passed to a\n  \\ref rocfft_plan via a \\ref rocfft_plan_description\n\n  @warning Experimental!  This feature is part of an experimental API preview.
 pub type rocfft_field = *mut rocfft_field_t;
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug)]
 pub struct rocfft_brick_t {
     _unused: [u8; 0],
@@ -46,6 +51,7 @@ impl rocfft_status_e {
 }
 #[repr(transparent)]
 /// rocFFT status/error codes
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct rocfft_status_e(::core::ffi::c_int);
 /// rocFFT status/error codes
@@ -62,6 +68,7 @@ impl rocfft_transform_type_e {
 }
 #[repr(transparent)]
 /// Type of transform
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct rocfft_transform_type_e(pub ::core::ffi::c_int);
 /// Type of transform
@@ -73,6 +80,7 @@ impl rocfft_precision_e {
 }
 #[repr(transparent)]
 /// Precision
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct rocfft_precision_e(pub ::core::ffi::c_int);
 /// Precision
@@ -83,6 +91,7 @@ impl rocfft_result_placement_e {
 }
 #[repr(transparent)]
 /// Result placement\n  Declares where the output of the transform should be\n  placed.  Note that input buffers may still be overwritten\n  during execution of a transform, even if the transform is not\n  in-place.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct rocfft_result_placement_e(pub ::core::ffi::c_int);
 /// Result placement\n  Declares where the output of the transform should be\n  placed.  Note that input buffers may still be overwritten\n  during execution of a transform, even if the transform is not\n  in-place.
@@ -97,6 +106,7 @@ impl rocfft_array_type_e {
 }
 #[repr(transparent)]
 /// Array type
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct rocfft_array_type_e(pub ::core::ffi::c_int);
 /// Array type
@@ -107,6 +117,7 @@ impl rocfft_comm_type_e {
 }
 #[repr(transparent)]
 /// Communicator type for distributed transforms
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct rocfft_comm_type_e(pub ::core::ffi::c_int);
 /// Communicator type for distributed transforms

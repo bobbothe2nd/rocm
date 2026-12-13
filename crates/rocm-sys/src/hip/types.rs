@@ -1,4 +1,5 @@
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone, Debug, Default, Eq, Hash, Ord, PartialEq, PartialOrd)]
 pub struct __BindgenBitfieldUnit<Storage> {
     storage: Storage,
@@ -565,6 +566,7 @@ impl hipJitOption {
 }
 #[repr(transparent)]
 /// hipJitOption
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipJitOption(pub ::core::ffi::c_int);
 impl hipJitInputType {
@@ -597,6 +599,7 @@ impl hipJitInputType {
 }
 #[repr(transparent)]
 /// hipJitInputType
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipJitInputType(pub ::core::ffi::c_int);
 impl hipJitCacheMode {
@@ -606,6 +609,7 @@ impl hipJitCacheMode {
 }
 #[repr(transparent)]
 /// hipJitCacheMode
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipJitCacheMode(pub ::core::ffi::c_int);
 impl hipJitFallback {
@@ -614,6 +618,7 @@ impl hipJitFallback {
 }
 #[repr(transparent)]
 /// hipJitFallback
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipJitFallback(pub ::core::ffi::c_int);
 impl hipLibraryOption_e {
@@ -622,6 +627,7 @@ impl hipLibraryOption_e {
     pub const hipLibraryBinaryIsPreserved: hipLibraryOption_e = hipLibraryOption_e(1);
 }
 #[repr(transparent)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipLibraryOption_e(pub ::core::ffi::c_int);
 pub use self::hipLibraryOption_e as hipLibraryOption;
@@ -631,6 +637,7 @@ pub use self::hipLibraryOption_e as hipLibraryOption;
 /// /**
 /// hipDeviceArch_t
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipDeviceArch_t {
     pub _bindgen_align: [u32; 0],
@@ -1334,6 +1341,7 @@ impl hipDeviceArch_t {
     }
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipUUID_t {
     pub bytes: [::core::ffi::c_char; 16usize],
@@ -1523,6 +1531,7 @@ impl hipError_t {
 }
 #[repr(transparent)]
 /// HIP error type
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipError_t(u32);
 impl hipMemoryType {
@@ -1547,10 +1556,12 @@ impl hipMemoryType {
 /// hipMemoryType (for pointer attributes)
 /// @note hipMemoryType enum values are combination of cudaMemoryType and cuMemoryType and AMD
 /// specific enum values.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipMemoryType(pub ::core::ffi::c_int);
 /// Pointer attributes
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipPointerAttribute_t {
     pub type_: hipMemoryType,
@@ -1937,6 +1948,7 @@ impl hipDeviceAttribute_t {
 #[repr(transparent)]
 /// hipDeviceAttribute_t
 /// hipDeviceAttributeUnused number: 5
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipDeviceAttribute_t(pub ::core::ffi::c_int);
 impl hipDriverProcAddressQueryResult {
@@ -1948,6 +1960,7 @@ impl hipDriverProcAddressQueryResult {
         hipDriverProcAddressQueryResult(2);
 }
 #[repr(transparent)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipDriverProcAddressQueryResult(pub ::core::ffi::c_int);
 impl hipComputeMode {
@@ -1957,6 +1970,7 @@ impl hipComputeMode {
     pub const hipComputeModeExclusiveProcess: hipComputeMode = hipComputeMode(3);
 }
 #[repr(transparent)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipComputeMode(pub ::core::ffi::c_int);
 impl hipFlushGPUDirectRDMAWritesOptions {
@@ -1966,6 +1980,7 @@ impl hipFlushGPUDirectRDMAWritesOptions {
         hipFlushGPUDirectRDMAWritesOptions(2);
 }
 #[repr(transparent)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipFlushGPUDirectRDMAWritesOptions(pub ::core::ffi::c_int);
 impl hipGPUDirectRDMAWritesOrdering {
@@ -1977,6 +1992,7 @@ impl hipGPUDirectRDMAWritesOrdering {
         hipGPUDirectRDMAWritesOrdering(200);
 }
 #[repr(transparent)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipGPUDirectRDMAWritesOrdering(pub ::core::ffi::c_int);
 impl hipFlushGPUDirectRDMAWritesTarget {
@@ -1986,6 +2002,7 @@ impl hipFlushGPUDirectRDMAWritesTarget {
 }
 #[repr(transparent)]
 /// The target of a hipDeviceFlushGPUDirectRDMAWrites operation.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipFlushGPUDirectRDMAWritesTarget(pub ::core::ffi::c_int);
 impl hipFlushGPUDirectRDMAWritesScope {
@@ -2001,6 +2018,7 @@ impl hipFlushGPUDirectRDMAWritesScope {
 /// The enumerator values match hipGPUDirectRDMAWritesOrdering, so a device whose
 /// hipDeviceAttributeGPUDirectRDMAWritesOrdering is greater than or equal to the requested
 /// scope already orders those writes and needs no explicit flush.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipFlushGPUDirectRDMAWritesScope(pub ::core::ffi::c_int);
 /// @defgroup DriverTypes Driver Types
@@ -2019,10 +2037,12 @@ impl hipChannelFormatKind {
 }
 #[repr(transparent)]
 /// HIP channel format kinds
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipChannelFormatKind(pub ::core::ffi::c_int);
 /// HIP channel format descriptor
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipChannelFormatDesc {
     pub x: ::core::ffi::c_int,
@@ -2033,6 +2053,7 @@ pub struct hipChannelFormatDesc {
     pub f: hipChannelFormatKind,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug)]
 pub struct hipArray {
     _unused: [u8; 0],
@@ -2059,10 +2080,12 @@ impl hipArray_Format {
 }
 #[repr(transparent)]
 /// HIP array format
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipArray_Format(pub ::core::ffi::c_int);
 /// HIP array descriptor
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct HIP_ARRAY_DESCRIPTOR {
     /// Width of the array
@@ -2076,6 +2099,7 @@ pub struct HIP_ARRAY_DESCRIPTOR {
 }
 /// HIP 3D array descriptor
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct HIP_ARRAY3D_DESCRIPTOR {
     /// Width of the array
@@ -2093,6 +2117,7 @@ pub struct HIP_ARRAY3D_DESCRIPTOR {
 }
 /// HIP 2D memory copy parameters
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hip_Memcpy2D {
     /// Source width in bytes
@@ -2130,6 +2155,7 @@ pub struct hip_Memcpy2D {
 }
 /// HIP mipmapped array
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipMipmappedArray {
     /// Data pointer of the mipmapped array
@@ -2171,6 +2197,7 @@ impl hipResourceType {
 }
 #[repr(transparent)]
 /// HIP resource types
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipResourceType(pub ::core::ffi::c_int);
 impl HIPresourcetype_enum {
@@ -2184,6 +2211,7 @@ impl HIPresourcetype_enum {
     pub const HIP_RESOURCE_TYPE_PITCH2D: HIPresourcetype_enum = HIPresourcetype_enum(3);
 }
 #[repr(transparent)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct HIPresourcetype_enum(pub ::core::ffi::c_int);
 pub use self::HIPresourcetype_enum as HIPresourcetype;
@@ -2200,6 +2228,7 @@ impl HIPaddress_mode_enum {
 }
 #[repr(transparent)]
 /// HIP texture address modes
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct HIPaddress_mode_enum(pub ::core::ffi::c_int);
 /// HIP texture address modes
@@ -2212,12 +2241,14 @@ impl HIPfilter_mode_enum {
 }
 #[repr(transparent)]
 /// HIP filter modes
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct HIPfilter_mode_enum(pub ::core::ffi::c_int);
 /// HIP filter modes
 pub use self::HIPfilter_mode_enum as HIPfilter_mode;
 /// HIP texture descriptor
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct HIP_TEXTURE_DESC_st {
     /// Address modes
@@ -2326,6 +2357,7 @@ impl hipResourceViewFormat {
 }
 #[repr(transparent)]
 /// HIP texture resource view formats
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipResourceViewFormat(pub ::core::ffi::c_int);
 impl HIPresourceViewFormat_enum {
@@ -2436,12 +2468,14 @@ impl HIPresourceViewFormat_enum {
 }
 #[repr(transparent)]
 /// HIP texture resource view formats
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct HIPresourceViewFormat_enum(pub ::core::ffi::c_int);
 /// HIP texture resource view formats
 pub use self::HIPresourceViewFormat_enum as HIPresourceViewFormat;
 /// HIP resource descriptor
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone)]
 pub struct hipResourceDesc {
     /// Resource type
@@ -2449,6 +2483,7 @@ pub struct hipResourceDesc {
     pub res: hipResourceDesc__bindgen_ty_1,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone)]
 pub union hipResourceDesc__bindgen_ty_1 {
     pub array: hipResourceDesc__bindgen_ty_1__bindgen_ty_1,
@@ -2457,18 +2492,21 @@ pub union hipResourceDesc__bindgen_ty_1 {
     pub pitch2D: hipResourceDesc__bindgen_ty_1__bindgen_ty_4,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipResourceDesc__bindgen_ty_1__bindgen_ty_1 {
     /// HIP array
     pub array: hipArray_t,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipResourceDesc__bindgen_ty_1__bindgen_ty_2 {
     /// HIP mipmapped array
     pub mipmap: hipMipmappedArray_t,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipResourceDesc__bindgen_ty_1__bindgen_ty_3 {
     /// Device pointer
@@ -2479,6 +2517,7 @@ pub struct hipResourceDesc__bindgen_ty_1__bindgen_ty_3 {
     pub sizeInBytes: usize,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipResourceDesc__bindgen_ty_1__bindgen_ty_4 {
     /// Device pointer
@@ -2494,6 +2533,7 @@ pub struct hipResourceDesc__bindgen_ty_1__bindgen_ty_4 {
 }
 /// HIP resource view descriptor struct
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone)]
 pub struct HIP_RESOURCE_DESC_st {
     /// Resource type
@@ -2503,6 +2543,7 @@ pub struct HIP_RESOURCE_DESC_st {
     pub flags: ::core::ffi::c_uint,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone)]
 pub union HIP_RESOURCE_DESC_st__bindgen_ty_1 {
     pub array: HIP_RESOURCE_DESC_st__bindgen_ty_1__bindgen_ty_1,
@@ -2512,18 +2553,21 @@ pub union HIP_RESOURCE_DESC_st__bindgen_ty_1 {
     pub reserved: HIP_RESOURCE_DESC_st__bindgen_ty_1__bindgen_ty_5,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct HIP_RESOURCE_DESC_st__bindgen_ty_1__bindgen_ty_1 {
     /// HIP array
     pub hArray: hipArray_t,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct HIP_RESOURCE_DESC_st__bindgen_ty_1__bindgen_ty_2 {
     /// HIP mipmapped array
     pub hMipmappedArray: hipMipmappedArray_t,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct HIP_RESOURCE_DESC_st__bindgen_ty_1__bindgen_ty_3 {
     /// Device pointer
@@ -2536,6 +2580,7 @@ pub struct HIP_RESOURCE_DESC_st__bindgen_ty_1__bindgen_ty_3 {
     pub sizeInBytes: usize,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct HIP_RESOURCE_DESC_st__bindgen_ty_1__bindgen_ty_4 {
     /// Device pointer
@@ -2552,6 +2597,7 @@ pub struct HIP_RESOURCE_DESC_st__bindgen_ty_1__bindgen_ty_4 {
     pub pitchInBytes: usize,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct HIP_RESOURCE_DESC_st__bindgen_ty_1__bindgen_ty_5 {
     pub reserved: [::core::ffi::c_int; 32usize],
@@ -2560,6 +2606,7 @@ pub struct HIP_RESOURCE_DESC_st__bindgen_ty_1__bindgen_ty_5 {
 pub type HIP_RESOURCE_DESC = HIP_RESOURCE_DESC_st;
 /// HIP resource view descriptor
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipResourceViewDesc {
     /// Resource view format
@@ -2581,6 +2628,7 @@ pub struct hipResourceViewDesc {
 }
 /// Resource view descriptor
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct HIP_RESOURCE_VIEW_DESC_st {
     /// Resource view format
@@ -2619,10 +2667,12 @@ impl hipMemcpyKind {
     pub const hipMemcpyDeviceToDeviceNoCU: hipMemcpyKind = hipMemcpyKind(1024);
 }
 #[repr(transparent)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipMemcpyKind(pub ::core::ffi::c_int);
 /// HIP pithed pointer
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipPitchedPtr {
     /// Pointer to the allocated memory
@@ -2636,6 +2686,7 @@ pub struct hipPitchedPtr {
 }
 /// HIP extent
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipExtent {
     pub width: usize,
@@ -2644,6 +2695,7 @@ pub struct hipExtent {
 }
 /// HIP position
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipPos {
     /// X coordinate
@@ -2655,6 +2707,7 @@ pub struct hipPos {
 }
 /// HIP 3D memory copy parameters
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipMemcpy3DParms {
     /// Source array
@@ -2676,6 +2729,7 @@ pub struct hipMemcpy3DParms {
 }
 /// HIP 3D memory copy
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct HIP_MEMCPY3D {
     /// Source X in bytes
@@ -2738,11 +2792,13 @@ impl hipMemLocationType {
 }
 #[repr(transparent)]
 /// Specifies the type of location
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipMemLocationType(pub ::core::ffi::c_int);
 /// Specifies a memory location.
 /// To specify a gpu, set type = @p hipMemLocationTypeDevice and set id = the gpu's device ID
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipMemLocation {
     /// Specifies the location type, which describes the meaning of id
@@ -2779,6 +2835,7 @@ impl hipMemcpyFlags {
 }
 #[repr(transparent)]
 /// Flags to specify for copies within a batch. Used with hipMemcpyBatchAsync
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipMemcpyFlags(pub ::core::ffi::c_int);
 impl hipExtMemcpyWaitOp {
@@ -2800,11 +2857,13 @@ impl hipExtMemcpyWaitOp {
 #[repr(transparent)]
 /// Comparison function for a per-entry wait in hipExtMemcpyBatchAsync.
 /// Numbered to match the underlying HSA wait function.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipExtMemcpyWaitOp(pub ::core::ffi::c_int);
 /// Per-entry wait condition for hipExtMemcpyBatchAsync. Reserved for future use;
 /// layout may change before support is enabled.
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipExtMemcpyWait {
     /// GPU address to poll; NULL iff compareOp is None
@@ -2832,11 +2891,13 @@ impl hipExtMemcpySignalOp {
 }
 #[repr(transparent)]
 /// Atomic operation for a per-entry signal in hipExtMemcpyBatchAsync.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipExtMemcpySignalOp(pub ::core::ffi::c_int);
 /// Per-entry signal-after-copy for hipExtMemcpyBatchAsync. Reserved for future use;
 /// layout may change before support is enabled.
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipExtMemcpySignal {
     /// GPU address to signal; NULL iff signalOp is None
@@ -2863,10 +2924,12 @@ impl hipMemcpySrcAccessOrder {
 }
 #[repr(transparent)]
 /// Flags to specify order in which source pointer is accessed by Batch memcpy
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipMemcpySrcAccessOrder(pub ::core::ffi::c_int);
 /// Attributes for copies within a batch.
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipMemcpyAttributes {
     /// Source access ordering to be observed for copies with this attribute.
@@ -2881,6 +2944,7 @@ pub struct hipMemcpyAttributes {
 /// Attributes for copies within a batch submitted through hipExtMemcpyBatchAsync.
 /// hipMemcpyAttributes plus a reserved tail; do not cast between the two.
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipExtMemcpyAttributes {
     /// Source access ordering; see hipMemcpySrcAccessOrder.
@@ -2903,10 +2967,12 @@ impl hipMemcpy3DOperandType {
 }
 #[repr(transparent)]
 /// Operand types for individual copies within a batch
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipMemcpy3DOperandType(pub ::core::ffi::c_int);
 /// Struct representing offset into a [`hipArray_t`] in elements.
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipOffset3D {
     pub x: usize,
@@ -2915,18 +2981,21 @@ pub struct hipOffset3D {
 }
 /// Struct representing an operand for copy with hipMemcpy3DBatchAsync.
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone)]
 pub struct hipMemcpy3DOperand {
     pub type_: hipMemcpy3DOperandType,
     pub op: hipMemcpy3DOperand__bindgen_ty_1,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone)]
 pub union hipMemcpy3DOperand__bindgen_ty_1 {
     pub ptr: hipMemcpy3DOperand__bindgen_ty_1__bindgen_ty_1,
     pub array: hipMemcpy3DOperand__bindgen_ty_1__bindgen_ty_2,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipMemcpy3DOperand__bindgen_ty_1__bindgen_ty_1 {
     pub ptr: *mut ::core::ffi::c_void,
@@ -2938,6 +3007,7 @@ pub struct hipMemcpy3DOperand__bindgen_ty_1__bindgen_ty_1 {
     pub locHint: hipMemLocation,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipMemcpy3DOperand__bindgen_ty_1__bindgen_ty_2 {
     /// Array struct for hipMemcpyOperandTypeArray.
@@ -2947,6 +3017,7 @@ pub struct hipMemcpy3DOperand__bindgen_ty_1__bindgen_ty_2 {
 }
 /// HIP 3D Batch Op
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone)]
 pub struct hipMemcpy3DBatchOp {
     pub src: hipMemcpy3DOperand,
@@ -2956,6 +3027,7 @@ pub struct hipMemcpy3DBatchOp {
     pub flags: ::core::ffi::c_uint,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipMemcpy3DPeerParms {
     /// Source memory address
@@ -3030,6 +3102,7 @@ impl hipFunction_attribute {
     pub const HIP_FUNC_ATTRIBUTE_MAX: hipFunction_attribute = hipFunction_attribute(16);
 }
 #[repr(transparent)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipFunction_attribute(pub ::core::ffi::c_int);
 impl hipPointer_attribute {
@@ -3091,10 +3164,12 @@ impl hipPointer_attribute {
     pub const HIP_POINTER_ATTRIBUTE_MEMPOOL_HANDLE: hipPointer_attribute = hipPointer_attribute(17);
 }
 #[repr(transparent)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipPointer_attribute(pub ::core::ffi::c_int);
 /// An opaque value that represents a hip texture object
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug)]
 pub struct __hip_texture {
     _unused: [u8; 0],
@@ -3108,6 +3183,7 @@ impl hipTextureAddressMode {
 }
 #[repr(transparent)]
 /// hip texture address modes
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipTextureAddressMode(pub ::core::ffi::c_int);
 impl hipTextureFilterMode {
@@ -3116,6 +3192,7 @@ impl hipTextureFilterMode {
 }
 #[repr(transparent)]
 /// hip texture filter modes
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipTextureFilterMode(pub ::core::ffi::c_int);
 impl hipTextureReadMode {
@@ -3124,10 +3201,12 @@ impl hipTextureReadMode {
 }
 #[repr(transparent)]
 /// hip texture read modes
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipTextureReadMode(pub ::core::ffi::c_int);
 /// hip texture reference
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct textureReference {
     pub normalized: ::core::ffi::c_int,
@@ -3147,6 +3226,7 @@ pub struct textureReference {
 }
 /// hip texture descriptor
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipTextureDesc {
     pub addressMode: [hipTextureAddressMode; 3usize],
@@ -3164,6 +3244,7 @@ pub struct hipTextureDesc {
 pub type hipTexRef = *mut textureReference;
 /// An opaque value that represents a hip surface object
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug)]
 pub struct __hip_surface {
     _unused: [u8; 0],
@@ -3176,21 +3257,25 @@ impl hipSurfaceBoundaryMode {
 }
 #[repr(transparent)]
 /// hip surface boundary modes
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipSurfaceBoundaryMode(pub ::core::ffi::c_int);
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug)]
 pub struct ihipCtx_t {
     _unused: [u8; 0],
 }
 pub type hipCtx_t = *mut ihipCtx_t;
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug)]
 pub struct ihipExecutionCtx_t {
     _unused: [u8; 0],
 }
 pub type hipExecutionCtx_t = *mut ihipExecutionCtx_t;
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug)]
 pub struct ihipDevResourceDesc_t {
     _unused: [u8; 0],
@@ -3203,6 +3288,7 @@ impl hipDevResourceType {
     pub const hipDevResourceTypeWorkqueue: hipDevResourceType = hipDevResourceType(10000);
 }
 #[repr(transparent)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipDevResourceType(pub ::core::ffi::c_int);
 impl hipDevSmResourceGroup_flags {
@@ -3212,6 +3298,7 @@ impl hipDevSmResourceGroup_flags {
         hipDevSmResourceGroup_flags(1);
 }
 #[repr(transparent)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipDevSmResourceGroup_flags(pub ::core::ffi::c_int);
 impl hipDevSmResourceSplitByCount_flags {
@@ -3221,6 +3308,7 @@ impl hipDevSmResourceSplitByCount_flags {
         hipDevSmResourceSplitByCount_flags(2);
 }
 #[repr(transparent)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipDevSmResourceSplitByCount_flags(pub ::core::ffi::c_int);
 impl hipDevWorkqueueConfigScope {
@@ -3230,9 +3318,11 @@ impl hipDevWorkqueueConfigScope {
         hipDevWorkqueueConfigScope(1);
 }
 #[repr(transparent)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipDevWorkqueueConfigScope(pub ::core::ffi::c_int);
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipDevSmResource {
     pub smCount: ::core::ffi::c_uint,
@@ -3241,6 +3331,7 @@ pub struct hipDevSmResource {
     pub flags: ::core::ffi::c_uint,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipDevWorkqueueConfigResource {
     pub device: ::core::ffi::c_int,
@@ -3248,11 +3339,13 @@ pub struct hipDevWorkqueueConfigResource {
     pub sharingScope: hipDevWorkqueueConfigScope,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipDevWorkqueueResource {
     pub reserved: [::core::ffi::c_uchar; 40usize],
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone)]
 pub struct hipDevResource_st {
     pub type_: hipDevResourceType,
@@ -3261,6 +3354,7 @@ pub struct hipDevResource_st {
     pub nextResource: *mut hipDevResource_st,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone)]
 pub union hipDevResource_st__bindgen_ty_1 {
     pub sm: hipDevSmResource,
@@ -3270,6 +3364,7 @@ pub union hipDevResource_st__bindgen_ty_1 {
 }
 pub type hipDevResource = hipDevResource_st;
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipDevSmResourceGroupParams_st {
     pub smCount: ::core::ffi::c_uint,
@@ -3287,6 +3382,7 @@ impl hipDeviceP2PAttr {
     pub const hipDevP2PAttrHipArrayAccessSupported: hipDeviceP2PAttr = hipDeviceP2PAttr(3);
 }
 #[repr(transparent)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipDeviceP2PAttr(pub ::core::ffi::c_int);
 impl hipDriverEntryPointQueryResult {
@@ -3298,63 +3394,74 @@ impl hipDriverEntryPointQueryResult {
         hipDriverEntryPointQueryResult(2);
 }
 #[repr(transparent)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipDriverEntryPointQueryResult(pub ::core::ffi::c_int);
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug)]
 pub struct ihipStream_t {
     _unused: [u8; 0],
 }
 pub type hipStream_t = *mut ihipStream_t;
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipIpcMemHandle_st {
     pub reserved: [::core::ffi::c_char; 64usize],
 }
 pub type hipIpcMemHandle_t = hipIpcMemHandle_st;
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipIpcEventHandle_st {
     pub reserved: [::core::ffi::c_char; 64usize],
 }
 pub type hipIpcEventHandle_t = hipIpcEventHandle_st;
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipMemFabricHandle_st {
     pub data: [::core::ffi::c_uchar; 64usize],
 }
 pub type hipMemFabricHandle_t = hipMemFabricHandle_st;
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug)]
 pub struct ihipModule_t {
     _unused: [u8; 0],
 }
 pub type hipModule_t = *mut ihipModule_t;
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug)]
 pub struct ihipModuleSymbol_t {
     _unused: [u8; 0],
 }
 pub type hipFunction_t = *mut ihipModuleSymbol_t;
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug)]
 pub struct ihipLinkState_t {
     _unused: [u8; 0],
 }
 pub type hipLinkState_t = *mut ihipLinkState_t;
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug)]
 pub struct ihipLibrary_t {
     _unused: [u8; 0],
 }
 pub type hipLibrary_t = *mut ihipLibrary_t;
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug)]
 pub struct ihipKernel_t {
     _unused: [u8; 0],
 }
 pub type hipKernel_t = *mut ihipKernel_t;
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug)]
 pub struct ihipMemPoolHandle_t {
     _unused: [u8; 0],
@@ -3362,6 +3469,7 @@ pub struct ihipMemPoolHandle_t {
 /// HIP memory pool
 pub type hipMemPool_t = *mut ihipMemPoolHandle_t;
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipFuncAttributes {
     pub binaryVersion: ::core::ffi::c_int,
@@ -3376,6 +3484,7 @@ pub struct hipFuncAttributes {
     pub sharedSizeBytes: usize,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug)]
 pub struct ihipEvent_t {
     _unused: [u8; 0],
@@ -3414,6 +3523,7 @@ impl hipLimit_t {
 /// hipLimit
 /// @note In HIP device limit-related APIs, any input limit value other than those defined in the
 /// enum is treated as \"UnsupportedLimit\" by default.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipLimit_t(pub ::core::ffi::c_int);
 impl hipStreamBatchMemOpType {
@@ -3428,6 +3538,7 @@ impl hipStreamBatchMemOpType {
 }
 #[repr(transparent)]
 /// Operations for hipStreamBatchMemOp
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipStreamBatchMemOpType(pub ::core::ffi::c_int);
 /// Union representing batch memory operation parameters for HIP streams.
@@ -3460,6 +3571,7 @@ pub struct hipStreamBatchMemOpType(pub ::core::ffi::c_int);
 /// result = hipStreamBatchMemOp(stream, 2, myArray, 0);
 /// ```
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone)]
 pub union hipStreamBatchMemOpParams_union {
     pub operation: hipStreamBatchMemOpType,
@@ -3472,6 +3584,7 @@ pub union hipStreamBatchMemOpParams_union {
     pub pad: [u64; 6usize],
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone)]
 pub struct hipStreamBatchMemOpParams_union_hipStreamMemOpWaitValueParams_t {
     pub operation: hipStreamBatchMemOpType,
@@ -3483,12 +3596,14 @@ pub struct hipStreamBatchMemOpParams_union_hipStreamMemOpWaitValueParams_t {
     pub alias: hipDeviceptr_t,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone)]
 pub union hipStreamBatchMemOpParams_union_hipStreamMemOpWaitValueParams_t__bindgen_ty_1 {
     pub value: u32,
     pub value64: u64,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone)]
 pub struct hipStreamBatchMemOpParams_union_hipStreamMemOpWriteValueParams_t {
     pub operation: hipStreamBatchMemOpType,
@@ -3500,18 +3615,21 @@ pub struct hipStreamBatchMemOpParams_union_hipStreamMemOpWriteValueParams_t {
     pub alias: hipDeviceptr_t,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone)]
 pub union hipStreamBatchMemOpParams_union_hipStreamMemOpWriteValueParams_t__bindgen_ty_1 {
     pub value: u32,
     pub value64: u64,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipStreamBatchMemOpParams_union_hipStreamMemOpFlushRemoteWritesParams_t {
     pub operation: hipStreamBatchMemOpType,
     pub flags: ::core::ffi::c_uint,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipStreamBatchMemOpParams_union_hipStreamMemOpMemoryBarrierParams_t {
     pub operation: hipStreamBatchMemOpType,
@@ -3569,6 +3687,7 @@ pub type hipStreamBatchMemOpParams = hipStreamBatchMemOpParams_union;
 /// hipGraphBatchMemOpNodeSetParams, hipGraphExecBatchMemOpNodeSetParams
 /// ```
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipBatchMemOpNodeParams {
     pub ctx: hipCtx_t,
@@ -3605,6 +3724,7 @@ impl hipMemoryAdvise {
 #[repr(transparent)]
 /// HIP Memory Advise values
 /// @note This memory advise enumeration is used on Linux, not Windows.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipMemoryAdvise(pub ::core::ffi::c_int);
 impl hipMemRangeCoherencyMode {
@@ -3624,6 +3744,7 @@ impl hipMemRangeCoherencyMode {
 }
 #[repr(transparent)]
 /// HIP Coherency Mode
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipMemRangeCoherencyMode(pub ::core::ffi::c_int);
 impl hipMemRangeAttribute {
@@ -3645,6 +3766,7 @@ impl hipMemRangeAttribute {
 }
 #[repr(transparent)]
 /// HIP range attributes
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipMemRangeAttribute(pub ::core::ffi::c_int);
 impl hipMemPoolAttr {
@@ -3688,6 +3810,7 @@ impl hipMemPoolAttr {
 }
 #[repr(transparent)]
 /// HIP memory pool attributes
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipMemPoolAttr(pub ::core::ffi::c_int);
 impl hipMemAccessFlags {
@@ -3700,6 +3823,7 @@ impl hipMemAccessFlags {
 }
 #[repr(transparent)]
 /// Specifies the memory protection flags for mapping
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipMemAccessFlags(pub ::core::ffi::c_int);
 /// Memory access descriptor structure is used to specify memory access
@@ -3707,6 +3831,7 @@ pub struct hipMemAccessFlags(pub ::core::ffi::c_int);
 /// This structure changes read, and write permissions for
 /// specific memory regions.
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipMemAccessDesc {
     /// Location on which the accessibility has to change
@@ -3731,6 +3856,7 @@ impl hipMemAllocationType {
 }
 #[repr(transparent)]
 /// Defines the allocation types
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipMemAllocationType(pub ::core::ffi::c_int);
 impl hipMemAllocationHandleType {
@@ -3747,10 +3873,12 @@ impl hipMemAllocationHandleType {
 }
 #[repr(transparent)]
 /// Flags for specifying handle types for memory pool allocations
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipMemAllocationHandleType(pub ::core::ffi::c_int);
 /// Specifies the properties of allocations made from the pool.
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipMemPoolProps {
     /// Allocation type. Currently must be specified as @p hipMemAllocationTypePinned
@@ -3768,6 +3896,7 @@ pub struct hipMemPoolProps {
 }
 /// Opaque data structure for exporting a pool allocation
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipMemPoolPtrExportData {
     pub reserved: [::core::ffi::c_uchar; 64usize],
@@ -3795,6 +3924,7 @@ impl hipFuncAttribute {
 }
 #[repr(transparent)]
 /// @warning On AMD devices and some Nvidia devices, these hints and controls are ignored.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipFuncAttribute(pub ::core::ffi::c_int);
 impl hipFuncCache_t {
@@ -3809,6 +3939,7 @@ impl hipFuncCache_t {
 }
 #[repr(transparent)]
 /// @warning On AMD devices and some Nvidia devices, these hints and controls are ignored.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipFuncCache_t(pub ::core::ffi::c_int);
 impl hipSharedMemConfig {
@@ -3823,10 +3954,12 @@ impl hipSharedMemConfig {
 }
 #[repr(transparent)]
 /// @warning On AMD devices and some Nvidia devices, these hints and controls are ignored.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipSharedMemConfig(pub ::core::ffi::c_int);
 /// Struct for data in 3D
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct dim3 {
     /// x
@@ -3838,6 +3971,7 @@ pub struct dim3 {
 }
 /// struct hipLaunchParams_t
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipLaunchParams_t {
     /// Device function symbol
@@ -3857,6 +3991,7 @@ pub struct hipLaunchParams_t {
 pub type hipLaunchParams = hipLaunchParams_t;
 /// struct hipFunctionLaunchParams_t
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipFunctionLaunchParams_t {
     /// Kernel to launch
@@ -3901,10 +4036,12 @@ impl hipExternalMemoryHandleType_enum {
         hipExternalMemoryHandleType_enum(8);
 }
 #[repr(transparent)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipExternalMemoryHandleType_enum(pub ::core::ffi::c_int);
 pub use self::hipExternalMemoryHandleType_enum as hipExternalMemoryHandleType;
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone)]
 pub struct hipExternalMemoryHandleDesc_st {
     pub type_: hipExternalMemoryHandleType,
@@ -3914,6 +4051,7 @@ pub struct hipExternalMemoryHandleDesc_st {
     pub reserved: [::core::ffi::c_uint; 16usize],
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone)]
 pub union hipExternalMemoryHandleDesc_st__bindgen_ty_1 {
     pub fd: ::core::ffi::c_int,
@@ -3921,6 +4059,7 @@ pub union hipExternalMemoryHandleDesc_st__bindgen_ty_1 {
     pub nvSciBufObject: *const ::core::ffi::c_void,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipExternalMemoryHandleDesc_st__bindgen_ty_1__bindgen_ty_1 {
     pub handle: *mut ::core::ffi::c_void,
@@ -3928,6 +4067,7 @@ pub struct hipExternalMemoryHandleDesc_st__bindgen_ty_1__bindgen_ty_1 {
 }
 pub type hipExternalMemoryHandleDesc = hipExternalMemoryHandleDesc_st;
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipExternalMemoryBufferDesc_st {
     pub offset: ::core::ffi::c_ulonglong,
@@ -3937,6 +4077,7 @@ pub struct hipExternalMemoryBufferDesc_st {
 }
 pub type hipExternalMemoryBufferDesc = hipExternalMemoryBufferDesc_st;
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipExternalMemoryMipmappedArrayDesc_st {
     pub offset: ::core::ffi::c_ulonglong,
@@ -3970,10 +4111,12 @@ impl hipExternalSemaphoreHandleType_enum {
         hipExternalSemaphoreHandleType_enum = hipExternalSemaphoreHandleType_enum(10);
 }
 #[repr(transparent)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipExternalSemaphoreHandleType_enum(pub ::core::ffi::c_int);
 pub use self::hipExternalSemaphoreHandleType_enum as hipExternalSemaphoreHandleType;
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone)]
 pub struct hipExternalSemaphoreHandleDesc_st {
     pub type_: hipExternalSemaphoreHandleType,
@@ -3982,6 +4125,7 @@ pub struct hipExternalSemaphoreHandleDesc_st {
     pub reserved: [::core::ffi::c_uint; 16usize],
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone)]
 pub union hipExternalSemaphoreHandleDesc_st__bindgen_ty_1 {
     pub fd: ::core::ffi::c_int,
@@ -3989,6 +4133,7 @@ pub union hipExternalSemaphoreHandleDesc_st__bindgen_ty_1 {
     pub NvSciSyncObj: *const ::core::ffi::c_void,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipExternalSemaphoreHandleDesc_st__bindgen_ty_1__bindgen_ty_1 {
     pub handle: *mut ::core::ffi::c_void,
@@ -3997,6 +4142,7 @@ pub struct hipExternalSemaphoreHandleDesc_st__bindgen_ty_1__bindgen_ty_1 {
 pub type hipExternalSemaphoreHandleDesc = hipExternalSemaphoreHandleDesc_st;
 pub type hipExternalSemaphore_t = *mut ::core::ffi::c_void;
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone)]
 pub struct hipExternalSemaphoreSignalParams_st {
     pub params: hipExternalSemaphoreSignalParams_st__bindgen_ty_1,
@@ -4004,6 +4150,7 @@ pub struct hipExternalSemaphoreSignalParams_st {
     pub reserved: [::core::ffi::c_uint; 16usize],
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone)]
 pub struct hipExternalSemaphoreSignalParams_st__bindgen_ty_1 {
     pub fence: hipExternalSemaphoreSignalParams_st__bindgen_ty_1__bindgen_ty_1,
@@ -4012,17 +4159,20 @@ pub struct hipExternalSemaphoreSignalParams_st__bindgen_ty_1 {
     pub reserved: [::core::ffi::c_uint; 12usize],
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipExternalSemaphoreSignalParams_st__bindgen_ty_1__bindgen_ty_1 {
     pub value: ::core::ffi::c_ulonglong,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone)]
 pub union hipExternalSemaphoreSignalParams_st__bindgen_ty_1__bindgen_ty_2 {
     pub fence: *mut ::core::ffi::c_void,
     pub reserved: ::core::ffi::c_ulonglong,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipExternalSemaphoreSignalParams_st__bindgen_ty_1__bindgen_ty_3 {
     pub key: ::core::ffi::c_ulonglong,
@@ -4030,6 +4180,7 @@ pub struct hipExternalSemaphoreSignalParams_st__bindgen_ty_1__bindgen_ty_3 {
 pub type hipExternalSemaphoreSignalParams = hipExternalSemaphoreSignalParams_st;
 /// External semaphore wait parameters, compatible with driver type
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone)]
 pub struct hipExternalSemaphoreWaitParams_st {
     pub params: hipExternalSemaphoreWaitParams_st__bindgen_ty_1,
@@ -4037,6 +4188,7 @@ pub struct hipExternalSemaphoreWaitParams_st {
     pub reserved: [::core::ffi::c_uint; 16usize],
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone)]
 pub struct hipExternalSemaphoreWaitParams_st__bindgen_ty_1 {
     pub fence: hipExternalSemaphoreWaitParams_st__bindgen_ty_1__bindgen_ty_1,
@@ -4045,17 +4197,20 @@ pub struct hipExternalSemaphoreWaitParams_st__bindgen_ty_1 {
     pub reserved: [::core::ffi::c_uint; 10usize],
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipExternalSemaphoreWaitParams_st__bindgen_ty_1__bindgen_ty_1 {
     pub value: ::core::ffi::c_ulonglong,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone)]
 pub union hipExternalSemaphoreWaitParams_st__bindgen_ty_1__bindgen_ty_2 {
     pub fence: *mut ::core::ffi::c_void,
     pub reserved: ::core::ffi::c_ulonglong,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipExternalSemaphoreWaitParams_st__bindgen_ty_1__bindgen_ty_3 {
     pub key: ::core::ffi::c_ulonglong,
@@ -4078,9 +4233,11 @@ impl hipGraphicsRegisterFlags {
 }
 #[repr(transparent)]
 /// HIP Access falgs for Interop resources.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipGraphicsRegisterFlags(pub ::core::ffi::c_int);
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug)]
 pub struct _hipGraphicsResource {
     _unused: [u8; 0],
@@ -4088,6 +4245,7 @@ pub struct _hipGraphicsResource {
 pub type hipGraphicsResource = _hipGraphicsResource;
 pub type hipGraphicsResource_t = *mut hipGraphicsResource;
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug)]
 pub struct ihipGraph {
     _unused: [u8; 0],
@@ -4095,6 +4253,7 @@ pub struct ihipGraph {
 /// An opaque value that represents a hip graph
 pub type hipGraph_t = *mut ihipGraph;
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug)]
 pub struct hipGraphNode {
     _unused: [u8; 0],
@@ -4102,6 +4261,7 @@ pub struct hipGraphNode {
 /// An opaque value that represents a hip graph node
 pub type hipGraphNode_t = *mut hipGraphNode;
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug)]
 pub struct hipGraphExec {
     _unused: [u8; 0],
@@ -4109,6 +4269,7 @@ pub struct hipGraphExec {
 /// An opaque value that represents a hip graph Exec
 pub type hipGraphExec_t = *mut hipGraphExec;
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug)]
 pub struct hipUserObject {
     _unused: [u8; 0],
@@ -4150,17 +4311,20 @@ impl hipGraphNodeType {
 }
 #[repr(transparent)]
 /// hipGraphNodeType
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipGraphNodeType(pub ::core::ffi::c_int);
 pub type hipHostFn_t =
     ::std::option::Option<unsafe extern "C" fn(userData: *mut ::core::ffi::c_void)>;
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipHostNodeParams {
     pub fn_: hipHostFn_t,
     pub userData: *mut ::core::ffi::c_void,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipKernelNodeParams {
     pub blockDim: dim3,
@@ -4171,6 +4335,7 @@ pub struct hipKernelNodeParams {
     pub sharedMemBytes: ::core::ffi::c_uint,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipMemsetParams {
     pub dst: *mut ::core::ffi::c_void,
@@ -4181,6 +4346,7 @@ pub struct hipMemsetParams {
     pub width: usize,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipMemAllocNodeParams {
     /// Pool properties, which contain where
@@ -4206,11 +4372,13 @@ impl hipAccessProperty {
 }
 #[repr(transparent)]
 /// Specifies performance hint with hipAccessPolicyWindow
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipAccessProperty(pub ::core::ffi::c_int);
 /// Specifies access policy for a window, a contiguous extent of memory
 /// beginning at base_ptr and ending at base_ptr + num_bytes.
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipAccessPolicyWindow {
     /// Starting address of the access policy window
@@ -4226,6 +4394,7 @@ pub struct hipAccessPolicyWindow {
 }
 /// Memory Synchronization Domain map
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipLaunchMemSyncDomainMap {
     /// The default domain ID to use for designated kernels
@@ -4241,6 +4410,7 @@ impl hipLaunchMemSyncDomain {
 }
 #[repr(transparent)]
 /// Memory Synchronization Domain
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipLaunchMemSyncDomain(pub ::core::ffi::c_int);
 impl hipSynchronizationPolicy {
@@ -4256,6 +4426,7 @@ impl hipSynchronizationPolicy {
 #[repr(transparent)]
 /// Stream Synchronization Policy.
 /// Can be set with hipStreamSetAttribute
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipSynchronizationPolicy(pub ::core::ffi::c_int);
 impl hipClusterSchedulingPolicy {
@@ -4269,6 +4440,7 @@ impl hipClusterSchedulingPolicy {
         hipClusterSchedulingPolicy(2);
 }
 #[repr(transparent)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipClusterSchedulingPolicy(pub ::core::ffi::c_int);
 impl hipExtDynDataPrefetchTemporal {
@@ -4281,6 +4453,7 @@ impl hipExtDynDataPrefetchTemporal {
 }
 #[repr(transparent)]
 /// Temporal locality hint for dynamic data prefetch.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipExtDynDataPrefetchTemporal(pub ::core::ffi::c_int);
 /// Describes one 2D memory region to prefetch into L2 cache.
@@ -4289,6 +4462,7 @@ pub struct hipExtDynDataPrefetchTemporal(pub ::core::ffi::c_int);
 /// @p height is the number of rows to prefetch.
 /// @p stride is the byte stride between the start of consecutive rows.
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipExtDynDataPrefetchRegion {
     /// Base address (must be cache-line aligned)
@@ -4307,6 +4481,7 @@ pub struct hipExtDynDataPrefetchRegion {
 /// Cooperative prefetch is always enabled internally; the user only controls
 /// the temporal policy.
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipExtDynDataPrefetchConfig {
     /// Number of valid regions (1-max)
@@ -4344,11 +4519,13 @@ impl hipLaunchAttributeID {
 }
 #[repr(transparent)]
 /// Launch Attribute ID
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipLaunchAttributeID(pub ::core::ffi::c_int);
 pub type hipStreamAttrID = hipLaunchAttributeID;
 /// Launch Attribute Value
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone)]
 pub union hipLaunchAttributeValue {
     /// 64 byte padding
@@ -4384,6 +4561,7 @@ pub union hipLaunchAttributeValue {
 ///  - \\p y: Number of blocks along the Y-axis.
 ///  - \\p z: Number of blocks along the Z-axis.
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipLaunchAttributeValue__bindgen_ty_1 {
     pub x: ::core::ffi::c_uint,
@@ -4413,6 +4591,7 @@ impl hipGraphExecUpdateResult {
 }
 #[repr(transparent)]
 /// Graph execution update result
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipGraphExecUpdateResult(pub ::core::ffi::c_int);
 impl hipStreamCaptureMode {
@@ -4421,6 +4600,7 @@ impl hipStreamCaptureMode {
     pub const hipStreamCaptureModeRelaxed: hipStreamCaptureMode = hipStreamCaptureMode(2);
 }
 #[repr(transparent)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipStreamCaptureMode(pub ::core::ffi::c_int);
 impl hipStreamCaptureStatus {
@@ -4433,6 +4613,7 @@ impl hipStreamCaptureStatus {
     pub const hipStreamCaptureStatusInvalidated: hipStreamCaptureStatus = hipStreamCaptureStatus(2);
 }
 #[repr(transparent)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipStreamCaptureStatus(pub ::core::ffi::c_int);
 impl hipStreamUpdateCaptureDependenciesFlags {
@@ -4444,6 +4625,7 @@ impl hipStreamUpdateCaptureDependenciesFlags {
         hipStreamUpdateCaptureDependenciesFlags(1);
 }
 #[repr(transparent)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipStreamUpdateCaptureDependenciesFlags(pub ::core::ffi::c_int);
 impl hipGraphMemAttributeType {
@@ -4461,6 +4643,7 @@ impl hipGraphMemAttributeType {
         hipGraphMemAttributeType(3);
 }
 #[repr(transparent)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipGraphMemAttributeType(pub ::core::ffi::c_int);
 impl hipUserObjectFlags {
@@ -4468,6 +4651,7 @@ impl hipUserObjectFlags {
     pub const hipUserObjectNoDestructorSync: hipUserObjectFlags = hipUserObjectFlags(1);
 }
 #[repr(transparent)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipUserObjectFlags(pub ::core::ffi::c_int);
 impl hipUserObjectRetainFlags {
@@ -4475,6 +4659,7 @@ impl hipUserObjectRetainFlags {
     pub const hipGraphUserObjectMove: hipUserObjectRetainFlags = hipUserObjectRetainFlags(1);
 }
 #[repr(transparent)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipUserObjectRetainFlags(pub ::core::ffi::c_int);
 impl hipGraphInstantiateFlags {
@@ -4488,6 +4673,7 @@ impl hipGraphInstantiateFlags {
         hipGraphInstantiateFlags(8);
 }
 #[repr(transparent)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipGraphInstantiateFlags(pub ::core::ffi::c_int);
 impl hipGraphDebugDotFlags {
@@ -4515,6 +4701,7 @@ impl hipGraphDebugDotFlags {
     pub const hipGraphDebugDotFlagsHandles: hipGraphDebugDotFlags = hipGraphDebugDotFlags(1024);
 }
 #[repr(transparent)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipGraphDebugDotFlags(pub ::core::ffi::c_int);
 impl hipGraphInstantiateResult {
@@ -4538,10 +4725,12 @@ impl hipGraphInstantiateResult {
 }
 #[repr(transparent)]
 /// hipGraphInstantiateWithParams results
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipGraphInstantiateResult(pub ::core::ffi::c_int);
 /// Graph Instantiation parameters
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipGraphInstantiateParams {
     /// The node which caused instantiation to fail, if any
@@ -4556,6 +4745,7 @@ pub struct hipGraphInstantiateParams {
 }
 /// Memory allocation properties
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone)]
 pub struct hipMemAllocationProp {
     /// Memory allocation type
@@ -4568,6 +4758,7 @@ pub struct hipMemAllocationProp {
     pub allocFlags: hipMemAllocationProp__bindgen_ty_2,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone)]
 pub union hipMemAllocationProp__bindgen_ty_1 {
     /// Requested handle type
@@ -4576,6 +4767,7 @@ pub union hipMemAllocationProp__bindgen_ty_1 {
     pub requestedHandleTypes: hipMemAllocationHandleType,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipMemAllocationProp__bindgen_ty_2 {
     /// Compression type
@@ -4587,6 +4779,7 @@ pub struct hipMemAllocationProp__bindgen_ty_2 {
 }
 /// External semaphore signal node parameters
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipExternalSemaphoreSignalNodeParams {
     pub extSemArray: *mut hipExternalSemaphore_t,
@@ -4595,6 +4788,7 @@ pub struct hipExternalSemaphoreSignalNodeParams {
 }
 /// External semaphore wait node parameters
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipExternalSemaphoreWaitNodeParams {
     pub extSemArray: *mut hipExternalSemaphore_t,
@@ -4602,6 +4796,7 @@ pub struct hipExternalSemaphoreWaitNodeParams {
     pub numExtSems: ::core::ffi::c_uint,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug)]
 pub struct ihipMemGenericAllocationHandle {
     _unused: [u8; 0],
@@ -4618,6 +4813,7 @@ impl hipMemAllocationGranularity_flags {
 }
 #[repr(transparent)]
 /// Flags for granularity
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipMemAllocationGranularity_flags(pub ::core::ffi::c_int);
 impl hipMemHandleType {
@@ -4626,6 +4822,7 @@ impl hipMemHandleType {
 }
 #[repr(transparent)]
 /// Memory handle type
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipMemHandleType(pub ::core::ffi::c_int);
 impl hipMemOperationType {
@@ -4636,6 +4833,7 @@ impl hipMemOperationType {
 }
 #[repr(transparent)]
 /// Memory operation types
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipMemOperationType(pub ::core::ffi::c_int);
 impl hipArraySparseSubresourceType {
@@ -4648,10 +4846,12 @@ impl hipArraySparseSubresourceType {
 }
 #[repr(transparent)]
 /// Subresource types for sparse arrays
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipArraySparseSubresourceType(pub ::core::ffi::c_int);
 /// Map info for arrays
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone)]
 pub struct hipArrayMapInfo {
     /// Resource type
@@ -4675,18 +4875,21 @@ pub struct hipArrayMapInfo {
     pub reserved: [::core::ffi::c_uint; 2usize],
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone)]
 pub union hipArrayMapInfo__bindgen_ty_1 {
     pub mipmap: hipMipmappedArray,
     pub array: hipArray_t,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone)]
 pub union hipArrayMapInfo__bindgen_ty_2 {
     pub sparseLevel: hipArrayMapInfo__bindgen_ty_2__bindgen_ty_1,
     pub miptail: hipArrayMapInfo__bindgen_ty_2__bindgen_ty_2,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipArrayMapInfo__bindgen_ty_2__bindgen_ty_1 {
     /// For mipmapped arrays must be a valid mipmap level. For arrays must be zero
@@ -4707,6 +4910,7 @@ pub struct hipArrayMapInfo__bindgen_ty_2__bindgen_ty_1 {
     pub extentDepth: ::core::ffi::c_uint,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipArrayMapInfo__bindgen_ty_2__bindgen_ty_2 {
     /// For layered arrays must be a valid layer index. Otherwise, must be zero
@@ -4717,12 +4921,14 @@ pub struct hipArrayMapInfo__bindgen_ty_2__bindgen_ty_2 {
     pub size: ::core::ffi::c_ulonglong,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone)]
 pub union hipArrayMapInfo__bindgen_ty_3 {
     pub memHandle: hipMemGenericAllocationHandle_t,
 }
 /// Memcpy node params
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipMemcpyNodeParams {
     /// Must be zero.
@@ -4734,6 +4940,7 @@ pub struct hipMemcpyNodeParams {
 }
 /// Child graph node params
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipChildGraphNodeParams {
     /// Either the child graph to clone into the node, or
@@ -4742,6 +4949,7 @@ pub struct hipChildGraphNodeParams {
 }
 /// Event record node params
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipEventWaitNodeParams {
     /// Event to wait on
@@ -4749,6 +4957,7 @@ pub struct hipEventWaitNodeParams {
 }
 /// Event record node params
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipEventRecordNodeParams {
     /// The event to be recorded when node executes
@@ -4756,6 +4965,7 @@ pub struct hipEventRecordNodeParams {
 }
 /// Memory free node params
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipMemFreeNodeParams {
     /// the pointer to be freed
@@ -4763,6 +4973,7 @@ pub struct hipMemFreeNodeParams {
 }
 /// Params for different graph nodes
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone)]
 pub struct hipGraphNodeParams {
     pub type_: hipGraphNodeType,
@@ -4771,6 +4982,7 @@ pub struct hipGraphNodeParams {
     pub reserved2: ::core::ffi::c_longlong,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone)]
 pub union hipGraphNodeParams__bindgen_ty_1 {
     pub reserved1: [::core::ffi::c_longlong; 29usize],
@@ -4792,9 +5004,11 @@ impl hipGraphDependencyType {
         hipGraphDependencyType(1);
 }
 #[repr(transparent)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipGraphDependencyType(pub ::core::ffi::c_int);
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipGraphEdgeData {
     /// This indicates when the dependency is triggered from the upstream node on the
@@ -4814,6 +5028,7 @@ pub struct hipGraphEdgeData {
 }
 /// Used to specify custom attributes for launching kernels
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone)]
 pub struct hipLaunchAttribute_st {
     /// Identifier of the launch attribute
@@ -4823,6 +5038,7 @@ pub struct hipLaunchAttribute_st {
     pub __bindgen_anon_1: hipLaunchAttribute_st__bindgen_ty_1,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Copy, Clone)]
 pub union hipLaunchAttribute_st__bindgen_ty_1 {
     /// Value associated with the launch attribute
@@ -4834,6 +5050,7 @@ pub union hipLaunchAttribute_st__bindgen_ty_1 {
 pub type hipLaunchAttribute = hipLaunchAttribute_st;
 /// HIP extensible launch configuration
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipLaunchConfig_st {
     /// Grid dimensions
@@ -4853,6 +5070,7 @@ pub struct hipLaunchConfig_st {
 pub type hipLaunchConfig_t = hipLaunchConfig_st;
 /// HIP driver extensible launch configuration
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct HIP_LAUNCH_CONFIG_st {
     /// Grid width in blocks
@@ -4880,6 +5098,7 @@ pub struct HIP_LAUNCH_CONFIG_st {
 pub type HIP_LAUNCH_CONFIG = HIP_LAUNCH_CONFIG_st;
 /// Struct representing array memory requirements.
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipArrayMemoryRequirements {
     pub alignment: usize,
@@ -4891,6 +5110,7 @@ impl hipMemRangeHandleType {
 }
 #[repr(transparent)]
 /// Requested handle type for address range.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipMemRangeHandleType(pub ::core::ffi::c_int);
 impl hipMemRangeFlags {
@@ -4899,6 +5119,7 @@ impl hipMemRangeFlags {
 }
 #[repr(transparent)]
 /// Mem Range Flags used in hipMemGetHandleForAddressRange.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipMemRangeFlags(pub ::core::ffi::c_int);
 /// Stream CallBack struct
@@ -4948,6 +5169,7 @@ impl hipDataType {
     pub const HIP_R_8F_E5M2_FNUZ: hipDataType = hipDataType(1001);
 }
 #[repr(transparent)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipDataType(pub ::core::ffi::c_int);
 impl hipLibraryPropertyType {
@@ -4956,5 +5178,6 @@ impl hipLibraryPropertyType {
     pub const HIP_LIBRARY_PATCH_LEVEL: hipLibraryPropertyType = hipLibraryPropertyType(2);
 }
 #[repr(transparent)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipLibraryPropertyType(pub ::core::ffi::c_int);

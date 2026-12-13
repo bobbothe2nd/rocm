@@ -34,6 +34,7 @@ impl hipfftResult_t {
 }
 #[repr(transparent)]
 /// Result/status/error codes
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipfftResult_t(::core::ffi::c_int);
 /// Result/status/error codes
@@ -56,6 +57,7 @@ impl hipfftType_t {
 /// Transform type
 ///
 /// This type is used to declare the Fourier transform type that will be executed.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipfftType_t(pub ::core::ffi::c_int);
 /// Transform type
@@ -68,10 +70,12 @@ impl hipfftLibraryPropertyType_t {
     pub const HIPFFT_PATCH_LEVEL: hipfftLibraryPropertyType_t = hipfftLibraryPropertyType_t(2);
 }
 #[repr(transparent)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipfftLibraryPropertyType_t(pub ::core::ffi::c_int);
 pub use self::hipfftLibraryPropertyType_t as hipfftLibraryPropertyType;
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug)]
 pub struct hipfftHandle_t {
     _unused: [u8; 0],

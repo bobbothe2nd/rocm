@@ -88,12 +88,12 @@ pub fn build_version_cfg_link() {
         if ver == (Version { major: 0, minor: 0 }) {
             println!("cargo:rustc-cfg=rocm_ver=\"dyn\"");
 
-            crate::cfg_since("rocm_ver", ver, ::rocm_include::ver::KNOWN_ROCM_VERSIONS);
+            crate::cfg_since("rocm_ver", Version::KNOWN_ROCM_VERSIONS[0], KNOWN_ROCM_VERSIONS);
 
             return;
         }
 
-        crate::cfg_version("rocm_ver", ver, ::rocm_include::ver::KNOWN_ROCM_VERSIONS);
+        crate::cfg_version("rocm_ver", ver, KNOWN_ROCM_VERSIONS);
     }
 }
 
@@ -106,13 +106,13 @@ fn cfg_since(cfg: &str, ver: Version, known: &[&str]) {
     let formatted = format!("{}.{}", ver.major, ver.minor);
     if let Some(index) = known.iter().position(|x| *x == formatted.as_str()) {
         for ver in &known[index..] {
-            println!("cargo:rustc-cfg={cfg}_since={ver}");
+            println!("cargo:rustc-cfg={cfg}_since=\"{ver}\"");
         }
     }
 }
 
 fn rocm_version_from_features() -> Option<Version> {
-    if var_os("CARGO_FEATURE_ROCM_DYNAMIC").is_some() {
+    if var_os("CARGO_FEATURE_ROCM_DYN").is_some() {
         return Some(Version { major: 0, minor: 0 });
     }
 
@@ -133,8 +133,6 @@ fn rocm_version_from_features() -> Option<Version> {
     let mut ver = None;
 
     for (code, current_ver) in KNOWN_ROCM_VERSIONS.iter().zip(Version::KNOWN_ROCM_VERSIONS) {
-        let code = code.replace('.', "_");
-
         if var_os(format!("CARGO_FEATURE_ROCM_{code}")).is_some() {
             ver = Some(*current_ver);
         }

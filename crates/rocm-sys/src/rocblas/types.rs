@@ -1,10 +1,12 @@
 /// Struct to represent a 16-bit Brain floating-point number.
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct rocblas_bfloat16 {
     pub data: u16,
 }
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug)]
 pub struct _rocblas_handle {
     _unused: [u8; 0],
@@ -17,6 +19,7 @@ pub struct _rocblas_handle {
 pub type rocblas_handle = *mut _rocblas_handle;
 /// Opaque base class for device memory allocation
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug)]
 pub struct rocblas_device_malloc_base {
     _unused: [u8; 0],
@@ -30,12 +33,14 @@ pub type rocblas_float = f32;
 pub type rocblas_double = f64;
 /// Structure to represent an unsigned 16-bit integer type.
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct rocblas_half {
     pub data: u16,
 }
 /// Struct to represent a complex number with single-precision real and imaginary parts.
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct rocblas_float_complex {
     pub x: f32,
@@ -43,6 +48,7 @@ pub struct rocblas_float_complex {
 }
 /// Struct to represent a complex number with double-precision real and imaginary parts.
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct rocblas_double_complex {
     pub x: f64,
@@ -57,6 +63,7 @@ impl rocblas_operation_ {
 }
 #[repr(transparent)]
 /// Used to specify whether the matrix is to be transposed or not.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct rocblas_operation_(pub ::core::ffi::c_int);
 /// Used to specify whether the matrix is to be transposed or not.
@@ -71,6 +78,7 @@ impl rocblas_fill_ {
 #[repr(transparent)]
 /// Used by the Hermitian, symmetric, and triangular matrix
 ///  routines to specify whether the upper or lower triangle is being referenced.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct rocblas_fill_(pub ::core::ffi::c_int);
 /// Used by the Hermitian, symmetric, and triangular matrix
@@ -85,6 +93,7 @@ impl rocblas_diagonal_ {
 #[repr(transparent)]
 /// Used by the triangular matrix routines to specify whether the
 ///  matrix is unit triangular.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct rocblas_diagonal_(pub ::core::ffi::c_int);
 /// Used by the triangular matrix routines to specify whether the
@@ -101,6 +110,7 @@ impl rocblas_side_ {
 }
 #[repr(transparent)]
 /// Indicates the side matrix A is located on, relative to matrix B, during multiplication.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct rocblas_side_(pub ::core::ffi::c_int);
 /// Indicates the side matrix A is located on, relative to matrix B, during multiplication.
@@ -143,6 +153,7 @@ impl rocblas_datatype_ {
 }
 #[repr(transparent)]
 /// Indicates the precision width of the data stored in a BLAS type.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct rocblas_datatype_(pub ::core::ffi::c_int);
 /// Indicates the precision width of the data stored in a BLAS type.
@@ -180,6 +191,7 @@ impl rocblas_status_ {
 }
 #[repr(transparent)]
 ///   rocBLAS status codes definition.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct rocblas_status_(::core::ffi::c_int);
 ///   rocBLAS status codes definition.
@@ -193,6 +205,7 @@ impl rocblas_pointer_mode_ {
 #[repr(transparent)]
 /// Indicates whether scalar pointers are on the host or device. This is used for
 /// scalars alpha and beta and for scalar function return values.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct rocblas_pointer_mode_(pub ::core::ffi::c_int);
 /// Indicates whether scalar pointers are on the host or device. This is used for
@@ -208,6 +221,7 @@ impl rocblas_atomics_mode_ {
 /// Indicates whether atomics operations are allowed. Not allowing atomic operations
 /// can generally improve determinism and repeatability of results at a cost to performance.
 /// Defaults to `rocblas_atomics_allowed`.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct rocblas_atomics_mode_(pub ::core::ffi::c_int);
 /// Indicates whether atomics operations are allowed. Not allowing atomic operations
@@ -229,6 +243,7 @@ impl rocblas_performance_metric_ {
 #[repr(transparent)]
 /// Indicates which performance metric Tensile uses when selecting the optimal
 /// solution for gemm problems.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct rocblas_performance_metric_(pub ::core::ffi::c_int);
 /// Indicates which performance metric Tensile uses when selecting the optimal
@@ -248,6 +263,7 @@ impl rocblas_layer_mode_ {
 }
 #[repr(transparent)]
 /// Indicates whether the layer is active by means of a bitmask.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct rocblas_layer_mode_(pub ::core::ffi::c_int);
 /// Indicates whether the layer is active by means of a bitmask.
@@ -258,6 +274,7 @@ impl rocblas_gemm_algo_ {
 }
 #[repr(transparent)]
 /// Indicates whether the layer is active by means of a bitmask.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct rocblas_gemm_algo_(pub ::core::ffi::c_int);
 /// Indicates whether the layer is active by means of a bitmask.
@@ -270,6 +287,7 @@ impl rocblas_geam_ex_operation_ {
 }
 #[repr(transparent)]
 /// Which mathematical geam-like operation to perform for geam_ex
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct rocblas_geam_ex_operation_(pub ::core::ffi::c_int);
 /// Which mathematical geam-like operation to perform for geam_ex
@@ -313,6 +331,7 @@ impl rocblas_gemm_flags_ {
 }
 #[repr(transparent)]
 /// Controls the flags passed into GEMM algorithms invoked by the Tensile host.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct rocblas_gemm_flags_(pub ::core::ffi::c_int);
 /// Controls the flags passed into GEMM algorithms invoked by the Tensile host.
@@ -344,6 +363,7 @@ impl rocblas_check_numerics_mode_ {
 }
 #[repr(transparent)]
 /// Numerical checking for verifying the Input and Output vector/matrix of the rocBLAS functions for a NaN, zero, infinity and denormal value
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct rocblas_check_numerics_mode_(pub ::core::ffi::c_int);
 /// Numerical checking for verifying the Input and Output vector/matrix of the rocBLAS functions for a NaN, zero, infinity and denormal value
@@ -353,6 +373,7 @@ impl rocblas_math_mode_ {
     pub const rocblas_xf32_xdl_math_op: rocblas_math_mode_ = rocblas_math_mode_(1);
 }
 #[repr(transparent)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct rocblas_math_mode_(pub ::core::ffi::c_int);
 pub use self::rocblas_math_mode_ as rocblas_math_mode;

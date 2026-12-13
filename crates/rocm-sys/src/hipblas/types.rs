@@ -25,7 +25,8 @@ impl hipblasStatus_t {
     pub const HIPBLAS_STATUS_UNKNOWN: hipblasStatus_t = hipblasStatus_t(11);
 }
 #[repr(transparent)]
-/// \\brief hipblas status codes definition
+/// hipblas status codes definition
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipblasStatus_t(::core::ffi::c_int);
 impl hipblasOperation_t {
@@ -37,7 +38,8 @@ impl hipblasOperation_t {
     pub const HIPBLAS_OP_C: hipblasOperation_t = hipblasOperation_t(113);
 }
 #[repr(transparent)]
-/// \\brief Used to specify whether the matrix is to be transposed or not.
+/// Used to specify whether the matrix is to be transposed or not.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipblasOperation_t(pub ::core::ffi::c_int);
 impl hipblasComputeType_t {
@@ -76,17 +78,19 @@ impl hipblasComputeType_t {
     pub const HIPBLAS_COMPUTE_32F_FAST_8BF8F_FNUZ: hipblasComputeType_t = hipblasComputeType_t(103);
 }
 #[repr(transparent)]
-/// \\brief The compute type to be used. Currently only used with GemmEx with the HIPBLAS_V2 interface.\n         Note that support for compute types is largely dependent on backend.
+/// The compute type to be used. Currently only used with GemmEx with the HIPBLAS_V2 interface.\n         Note that support for compute types is largely dependent on backend.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipblasComputeType_t(pub ::core::ffi::c_int);
-/// \\brief `hipblasHandle_t` is a void pointer that stores the library context (either rocBLAS or cuBLAS).
+/// `hipblasHandle_t` is a void pointer that stores the library context (either rocBLAS or cuBLAS).
 pub type hipblasHandle_t = *mut ::core::ffi::c_void;
 pub type hipblasHalf = u16;
-/// \\brief  To specify the datatype as a signed char
+///  To specify the datatype as a signed char
 pub type hipblasInt8 = i8;
-/// \\brief  Stride between matrices or vectors in strided_batched functions.
+///  Stride between matrices or vectors in strided_batched functions.
 pub type hipblasStride = i64;
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct hipblasBfloat16 {
     pub data: u16,
@@ -98,7 +102,8 @@ impl hipblasPointerMode_t {
     pub const HIPBLAS_POINTER_MODE_DEVICE: hipblasPointerMode_t = hipblasPointerMode_t(1);
 }
 #[repr(transparent)]
-/// \\brief Indicates whether scalar pointers are on the host or device. This is used for scalars alpha and beta and for scalar function return values.
+/// Indicates whether scalar pointers are on the host or device. This is used for scalars alpha and beta and for scalar function return values.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipblasPointerMode_t(pub ::core::ffi::c_int);
 impl hipblasFillMode_t {
@@ -109,7 +114,8 @@ impl hipblasFillMode_t {
     pub const HIPBLAS_FILL_MODE_FULL: hipblasFillMode_t = hipblasFillMode_t(123);
 }
 #[repr(transparent)]
-/// \\brief Used by the Hermitian, symmetric, and triangular matrix routines to specify whether the upper or lower triangle is being referenced.
+/// Used by the Hermitian, symmetric, and triangular matrix routines to specify whether the upper or lower triangle is being referenced.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipblasFillMode_t(pub ::core::ffi::c_int);
 impl hipblasDiagType_t {
@@ -119,7 +125,8 @@ impl hipblasDiagType_t {
     pub const HIPBLAS_DIAG_UNIT: hipblasDiagType_t = hipblasDiagType_t(132);
 }
 #[repr(transparent)]
-/// \\brief Used by the triangular matrix routines to specify whether the matrix is unit triangular.
+/// Used by the triangular matrix routines to specify whether the matrix is unit triangular.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipblasDiagType_t(pub ::core::ffi::c_int);
 impl hipblasSideMode_t {
@@ -128,7 +135,8 @@ impl hipblasSideMode_t {
     pub const HIPBLAS_SIDE_BOTH: hipblasSideMode_t = hipblasSideMode_t(143);
 }
 #[repr(transparent)]
-/// \\brief Indicates the side matrix A is located on, relative to matrix B, during multiplication.
+/// Indicates the side matrix A is located on, relative to matrix B, during multiplication.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipblasSideMode_t(pub ::core::ffi::c_int);
 impl hipblasMath_t {
@@ -140,6 +148,7 @@ impl hipblasMath_t {
     pub const HIPBLAS_TENSOR_OP_MATH: hipblasMath_t = hipblasMath_t(5);
 }
 #[repr(transparent)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipblasMath_t(pub ::core::ffi::c_int);
 impl hipblasGemmAlgo_t {
@@ -147,7 +156,8 @@ impl hipblasGemmAlgo_t {
     pub const HIPBLAS_GEMM_DEFAULT: hipblasGemmAlgo_t = hipblasGemmAlgo_t(160);
 }
 #[repr(transparent)]
-/// \\brief Indicates whether the layer is active through the use of a bitmask.
+/// Indicates whether the layer is active through the use of a bitmask.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipblasGemmAlgo_t(pub ::core::ffi::c_int);
 impl hipblasAtomicsMode_t {
@@ -157,7 +167,8 @@ impl hipblasAtomicsMode_t {
     pub const HIPBLAS_ATOMICS_ALLOWED: hipblasAtomicsMode_t = hipblasAtomicsMode_t(1);
 }
 #[repr(transparent)]
-/// \\brief Indicates whether atomics operations are allowed. Not allowing atomic operations can generally improve determinism and repeatability of results at a cost of performance.\n         By default, the rocBLAS backend allows atomic operations, while the cuBLAS backend disallows atomic operations. See the backend documentation\n         for more details.
+/// Indicates whether atomics operations are allowed. Not allowing atomic operations can generally improve determinism and repeatability of results at a cost of performance.\n         By default, the rocBLAS backend allows atomic operations, while the cuBLAS backend disallows atomic operations. See the backend documentation\n         for more details.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipblasAtomicsMode_t(pub ::core::ffi::c_int);
 impl hipblasGemmFlags_t {
@@ -170,7 +181,8 @@ impl hipblasGemmFlags_t {
     pub const HIPBLAS_GEMM_FLAGS_FP16_ALT_IMPL_RNZ: hipblasGemmFlags_t = hipblasGemmFlags_t(16);
 }
 #[repr(transparent)]
-/// \\brief Control flags passed into gemm ex with flags algorithms. Only relevant with rocBLAS backend. See rocBLAS documentation\n         for more information.
+/// Control flags passed into gemm ex with flags algorithms. Only relevant with rocBLAS backend. See rocBLAS documentation\n         for more information.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipblasGemmFlags_t(pub ::core::ffi::c_int);
 impl hipblasLibraryProperty_t {
@@ -182,6 +194,7 @@ impl hipblasLibraryProperty_t {
     pub const HIPBLAS_PATCH_LEVEL: hipblasLibraryProperty_t = hipblasLibraryProperty_t(2);
 }
 #[repr(transparent)]
-/// \\brief Library property types for querying version components.
+/// Library property types for querying version components.
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct hipblasLibraryProperty_t(pub ::core::ffi::c_int);
