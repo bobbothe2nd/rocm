@@ -21,7 +21,6 @@ briny-env = "0.1"
 
 [features]
 default = [
-    "rccl",
     # "roctx",
     "hipblas",
     "hipblaslt",

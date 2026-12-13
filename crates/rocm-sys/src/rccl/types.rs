@@ -151,8 +151,10 @@ pub enum ncclCommMemStat_t {
 /// reordered. The user owns the storage and must keep the struct (and any linked [`ncclConfigExt_t`])
 /// valid for the duration of every call that uses it. The same configuration must be
 /// set on every rank; NCCL validates it only locally.
-#[cfg(rocm_ver_since = "10.2")]
 pub type ncclCollConfig_t = ncclCollConfig_v23200;
+#[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
+#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct ncclCollConfig_v23200 {
     // attributes that users should never touch.
     pub size: usize,
@@ -160,7 +162,7 @@ pub struct ncclCollConfig_v23200 {
     pub version: ::core::ffi::c_uint,
     /// non-circular linked list of vendor-specific extension options, or NULL.
     pub ext: *mut ncclConfigExt_t,
-    // resource tuning (NCCL_CONFIG_UNDEF_INT == unset; NCCL picks).
+    /* resource tuning (NCCL_CONFIG_UNDEF_INT == unset; NCCL picks). */
     /// lower bound on channels/CTAs
     pub minCTAs: ::core::ffi::c_int,
     /// Upper bound on channels/CTAs, must be <= comm->maxCTAs
@@ -192,18 +194,25 @@ pub struct ncclCollConfig_v23200 {
     pub launchCompletionEvent: crate::hip::hipEvent_t,
 }
 pub type ncclConfigExt_t = ncclConfigExt;
+#[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 pub struct ncclConfigExt {
     /// next option in the list, or NULL to terminate
     pub next: *mut Self,
     pub key: ncclConfigExt_key,
     pub val: ncclConfigExt_val,
 }
+#[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
+#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct ncclConfigExt_key {
     /// vendor choose their own unique value as vendorId
     pub vendorId: ::core::ffi::c_int,
     /// vendor-defined id distinguishing options within a vendor
     pub optionId: ::core::ffi::c_int,
 }
+#[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 pub union ncclConfigExt_val {
     /// integer value
     pub i: ::core::ffi::c_int,
@@ -211,4 +220,42 @@ pub union ncclConfigExt_val {
     pub s: *const ::core::ffi::c_char,
     /// opaque pointer-sized value
     pub raw: *mut ::core::ffi::c_void,
+}
+/// Wait Signal Descriptor
+///
+/// Describes how many signal operations to wait for from a particular rank
+/// on a given signal index and context.
+#[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
+#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
+pub struct ncclWaitSignalDesc_t {
+    /// Number of signal operations to wait for
+    pub opCnt: ::core::ffi::c_int,
+    /// Target peer to wait for signals from
+    pub peer: ::core::ffi::c_int,
+    /// Signal index identifier
+    pub sigIdx: ::core::ffi::c_int,
+    /// Context identifier
+    pub ctx: ::core::ffi::c_int,
+}
+pub type mscclAlgoHandle_t = ::core::ffi::c_int;
+pub type ncclEncryptionConfig_t = ncclEncryptionConfig_v23200;
+#[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
+#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
+pub struct ncclEncryptionConfig_v23200 {
+    /* attributes that users should never touch. */
+    pub size: usize,
+    pub magic: ::core::ffi::c_uint,
+    pub version: ::core::ffi::c_uint,
+    /* attributes that users are able to customize. */
+    pub mode: ::core::ffi::c_int,
+    pub psk: *const ::core::ffi::c_char,
+}
+pub type ncclParamHandle_t = *mut ncclParamHandle;
+#[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
+#[derive(Debug)]
+pub struct ncclParamHandle {
+    _unused: [u8; 0],
 }
