@@ -85,7 +85,7 @@ hiprtc = ["rocm-sys/hiprtc", "hip"]
 
 hipblas = ["rocm-sys/hipblas", "hip", "blas"]
 hipblaslt = ["rocm-sys/hipblaslt", "hipblas"]
-hipdnn = ["rocm-sys/hipdnn", "hip"]
+# hipdnn = ["rocm-sys/hipdnn", "hip"]
 hipfft = ["rocm-sys/hipfft", "hip", "fft"]
 hipfile = ["rocm-sys/hipfile", "hip"]
 hiprand = ["rocm-sys/hiprand", "hip"]

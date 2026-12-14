@@ -24,16 +24,17 @@ default = [
     # "roctx",
     "hipblas",
     "hipblaslt",
+    # "rccl",
     # "rocfft",
     # "hipfft",
     # "rocblas",
     # "miopen",
+    # "hipfile"
     "hiprand",
     "hipsolver",
     "hipsparse",
     "hipsparselt",
     "hiptensor",
-    "hipdnn",
     "rocalution",
     "rocrand",
     "rocsolver",
@@ -73,7 +74,7 @@ hiprtc = ["hip"]
 
 hipblas = ["hip"]
 hipblaslt = ["hipblas"]
-hipdnn = ["hip"]
+# hipdnn = ["hip"]
 hipfft = ["hip"]
 hipfile = ["hip"]
 hiprand = ["hip"]

@@ -35,7 +35,7 @@ macro_rules! build {
 
         build!(@component roots $([$link])? "hipblas");
         build!(@component roots $([$link])? "hipblaslt");
-        build!(@component roots $([$link])? "hipdnn");
+        // build!(@component roots $([$link])? "hipdnn");
         build!(@component roots $([$link])? "hipfft");
         build!(@component roots $([$link])? "hipfile");
         build!(@component roots $([$link])? "hiprand");
@@ -88,7 +88,11 @@ pub fn build_version_cfg_link() {
         if ver == (Version { major: 0, minor: 0 }) {
             println!("cargo:rustc-cfg=rocm_ver=\"dyn\"");
 
-            crate::cfg_since("rocm_ver", Version::KNOWN_ROCM_VERSIONS[0], KNOWN_ROCM_VERSIONS);
+            crate::cfg_since(
+                "rocm_ver",
+                Version::KNOWN_ROCM_VERSIONS[0],
+                KNOWN_ROCM_VERSIONS,
+            );
 
             return;
         }

@@ -10,13 +10,9 @@ fn main() {
             .collect::<Box<[_]>>();
 
         briny_env::ft::mece_features(
-            [
-                "rocm-dyn",
-                "rocm-host",
-                "rocm-latest",
-            ]
-            .into_iter()
-            .chain(known_vers),
+            ["rocm-dyn", "rocm-host", "rocm-latest"]
+                .into_iter()
+                .chain(known_vers),
             "expected exactly one ROCm version feature",
         );
 

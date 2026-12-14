@@ -1,7 +1,0 @@
-use super::types::*;
-use rocm_include::ctype::*;
-
-rocm_include::link! {
-    hipdnn : "hipdnn";
-    dev hipdnn_ _exists pastey::paste;
-}

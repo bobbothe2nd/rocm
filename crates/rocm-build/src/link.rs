@@ -127,7 +127,7 @@ pub fn check_cfg() {
 
     println!("cargo:rustc-check-cfg=cfg(hipblas)");
     println!("cargo:rustc-check-cfg=cfg(hipblaslt)");
-    println!("cargo:rustc-check-cfg=cfg(hipdnn)");
+    // println!("cargo:rustc-check-cfg=cfg(hipdnn)");
     println!("cargo:rustc-check-cfg=cfg(hipfft)");
     println!("cargo:rustc-check-cfg=cfg(hipfile)");
     println!("cargo:rustc-check-cfg=cfg(hiprand)");
