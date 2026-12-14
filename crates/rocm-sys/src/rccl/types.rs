@@ -193,7 +193,7 @@ pub struct ncclCollConfig_v23200 {
     /// per communicator is supported in a group. CUDA < 12.3 records it before launch. */
     pub launchCompletionEvent: crate::hip::hipEvent_t,
 }
-pub type ncclConfigExt_t = ncclConfigExt;
+pub use ncclConfigExt as ncclConfigExt_t;
 #[repr(C)]
 #[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 pub struct ncclConfigExt {

@@ -34,6 +34,12 @@ is_lib_present!(
     rocm_sys::is_hiprtc_present,
     is_hiprtc_present
 );
+// is_lib_present!(
+    // hipdnn,
+    // "hipdnn",
+    // rocm_sys::is_hipdnn_present,
+    // is_hipdnn_present
+// );
 is_lib_present!(
     hipblas,
     "hipblas",
@@ -47,10 +53,16 @@ is_lib_present!(
     is_hipblaslt_present
 );
 is_lib_present!(
-    hipdnn,
-    "hipdnn",
-    rocm_sys::is_hipdnn_present,
-    is_hipdnn_present
+    hiprand,
+    "hiprand",
+    rocm_sys::is_hiprand_present,
+    is_hiprand_present
+);
+is_lib_present!(
+    hiptensor,
+    "hiptensor",
+    rocm_sys::is_hiptensor_present,
+    is_hiptensor_present
 );
 is_lib_present!(
     hipfft,
@@ -75,6 +87,12 @@ is_lib_present!(
     "rocfft",
     rocm_sys::is_rocfft_present,
     is_rocfft_present
+);
+is_lib_present!(
+    rocrand,
+    "rocrand",
+    rocm_sys::is_rocrand_present,
+    is_rocrand_present
 );
 is_lib_present!(
     roctx,

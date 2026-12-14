@@ -22,19 +22,19 @@ briny-env = "0.1"
 [features]
 default = [
     # "roctx",
-    "hipblas",
-    "hipblaslt",
+    # "hipblas",
+    # "hipblaslt",
     # "rccl",
     # "rocfft",
     # "hipfft",
     # "rocblas",
     # "miopen",
     # "hipfile"
+    # "hiptensor",
     "hiprand",
     "hipsolver",
     "hipsparse",
     "hipsparselt",
-    "hiptensor",
     "rocalution",
     "rocrand",
     "rocsolver",
@@ -77,7 +77,7 @@ hipblaslt = ["hipblas"]
 # hipdnn = ["hip"]
 hipfft = ["hip"]
 hipfile = ["hip"]
-hiprand = ["hip"]
+hiprand = ["hip", "rocrand"]
 hipsolver = ["hip"]
 hipsparse = ["hip"]
 hipsparselt = ["hipsparse"]

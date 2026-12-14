@@ -28,6 +28,8 @@ pub mod hipblaslt;
 pub mod hipfft;
 #[cfg(all(feature = "hipfile", any(feature = "dynamic-loading", hipfile)))]
 pub mod hipfile;
+#[cfg(all(feature = "hiprand", any(feature = "dynamic-loading", hiprand)))]
+pub mod hiprand;
 #[cfg(all(feature = "hiptensor", any(feature = "dynamic-loading", hiptensor)))]
 pub mod hiptensor;
 
@@ -38,6 +40,8 @@ pub mod rccl;
 pub mod rocblas;
 #[cfg(all(feature = "rocfft", any(feature = "dynamic-loading", rocfft)))]
 pub mod rocfft;
+#[cfg(all(feature = "rocrand", any(feature = "dynamic-loading", rocrand)))]
+pub mod rocrand;
 #[cfg(all(feature = "roctx", any(feature = "dynamic-loading", roctx)))]
 pub mod roctx;
 
@@ -93,6 +97,11 @@ pub fn is_hipfft_present() -> bool {
     hipfft::hipfft::is_rocm_lib_present()
 }
 
+#[cfg(all(feature = "hiprand", feature = "dynamic-loading"))]
+pub fn is_hiprand_present() -> bool {
+    hiprand::hiprand::is_rocm_lib_present()
+}
+
 #[cfg(all(feature = "hipfile", feature = "dynamic-loading"))]
 pub fn is_hipfile_present() -> bool {
     #[cfg(rocm_ver_since = "7.14")]
@@ -108,6 +117,11 @@ pub fn is_hipfile_present() -> bool {
 #[cfg(all(feature = "rocfft", feature = "dynamic-loading"))]
 pub fn is_rocfft_present() -> bool {
     rocfft::rocfft::is_rocm_lib_present()
+}
+
+#[cfg(all(feature = "rocrand", feature = "dynamic-loading"))]
+pub fn is_rocrand_present() -> bool {
+    rocrand::rocrand::is_rocm_lib_present()
 }
 
 #[cfg(all(feature = "rccl", feature = "dynamic-loading"))]
