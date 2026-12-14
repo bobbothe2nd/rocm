@@ -40,7 +40,7 @@ pub mod rccl;
 pub mod rocblas;
 #[cfg(all(feature = "rocfft", any(feature = "dynamic-loading", rocfft)))]
 pub mod rocfft;
-#[cfg_attr(not(feature = "rocrand"), doc(hidden))]
+#[cfg_attr(not(all(feature = "rocrand", any(feature = "dynamic-loading", rocrand))), doc(hidden))]
 #[cfg(any(all(feature = "rocrand", any(feature = "dynamic-loading", rocrand)), all(feature = "hiprand", any(feature = "dynamic-loading", hiprand))))]
 pub mod rocrand;
 #[cfg(all(feature = "roctx", any(feature = "dynamic-loading", roctx)))]
