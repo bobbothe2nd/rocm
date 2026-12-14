@@ -17,6 +17,7 @@ pub type ulonglong = c_ulonglong;
 pub type intptr_t = isize;
 pub type uintptr_t = usize;
 pub type size_t = usize;
+pub type ssize_t = isize;
 pub type float = c_float;
 pub type double = c_double;
 pub type uint8_t = u8;

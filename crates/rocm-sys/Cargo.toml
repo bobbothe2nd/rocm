@@ -28,7 +28,6 @@ default = [
     # "hipfft",
     # "rocblas",
     # "miopen",
-    "hipfile",
     "hiprand",
     "hipsolver",
     "hipsparse",
