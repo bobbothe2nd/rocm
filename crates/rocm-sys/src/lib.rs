@@ -39,14 +39,20 @@ pub mod hipsparselt;
 #[cfg(all(feature = "hiptensor", any(feature = "dynamic-loading", hiptensor)))]
 pub mod hiptensor;
 
-#[cfg(all(feature = "rocalution", any(feature = "dynamic-loading", rocalution)))]
-pub mod rocalution;
+// #[cfg(all(feature = "rocalution", any(feature = "dynamic-loading", rocalution)))]
+// pub mod rocalution;
 #[cfg(all(feature = "rocblas", any(feature = "dynamic-loading", rocblas)))]
 pub mod rocblas;
 #[cfg(all(feature = "rocfft", any(feature = "dynamic-loading", rocfft)))]
 pub mod rocfft;
-#[cfg_attr(not(all(feature = "rocrand", any(feature = "dynamic-loading", rocrand))), doc(hidden))]
-#[cfg(any(all(feature = "rocrand", any(feature = "dynamic-loading", rocrand)), all(feature = "hiprand", any(feature = "dynamic-loading", hiprand))))]
+#[cfg_attr(
+    not(all(feature = "rocrand", any(feature = "dynamic-loading", rocrand))),
+    doc(hidden)
+)]
+#[cfg(any(
+    all(feature = "rocrand", any(feature = "dynamic-loading", rocrand)),
+    all(feature = "hiprand", any(feature = "dynamic-loading", hiprand))
+))]
 pub mod rocrand;
 #[cfg(all(feature = "rocsolver", any(feature = "dynamic-loading", rocsolver)))]
 pub mod rocsolver;

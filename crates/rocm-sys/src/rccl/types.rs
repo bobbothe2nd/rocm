@@ -196,6 +196,7 @@ pub struct ncclCollConfig_v23200 {
 pub use ncclConfigExt as ncclConfigExt_t;
 #[repr(C)]
 #[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
+#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct ncclConfigExt {
     /// next option in the list, or NULL to terminate
     pub next: *mut Self,
@@ -255,7 +256,7 @@ pub struct ncclEncryptionConfig_v23200 {
 pub type ncclParamHandle_t = *mut ncclParamHandle;
 #[repr(C)]
 #[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
-#[derive(Debug)]
+#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct ncclParamHandle {
     _unused: [u8; 0],
 }

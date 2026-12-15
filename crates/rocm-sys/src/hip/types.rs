@@ -3257,6 +3257,7 @@ impl hipSurfaceBoundaryMode {
 }
 /// hip surface reference
 #[repr(C)]
+#[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone)]
 pub struct surfaceReference {
     pub surfaceObject: hipSurfaceObject_t,

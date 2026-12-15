@@ -64,10 +64,10 @@ pub fn is_hiptensor_present() -> bool {
     }
 }
 
-#[cfg(all(feature = "rocalution", feature = "dynamic-loading"))]
-pub fn is_rocalution_present() -> bool {
-    crate::rocalution::rocalution::is_rocm_lib_present()
-}
+// #[cfg(all(feature = "rocalution", feature = "dynamic-loading"))]
+// pub fn is_rocalution_present() -> bool {
+    // crate::rocalution::rocalution::is_rocm_lib_present()
+// }
 #[cfg(all(feature = "rocblas", feature = "dynamic-loading"))]
 pub fn is_rocblas_present() -> bool {
     crate::rocblas::rocblas::is_rocm_lib_present()

@@ -38,7 +38,6 @@ default = [
     "hipsolver",
     "hipsparse",
     "hipsparselt",
-    "rocalution",
     "rocsolver",
     "rocsparse",
 ]
@@ -86,7 +85,7 @@ hiptensor = ["hip"]
 
 rccl = ["hip"]
 
-rocalution = ["hip"]
+# rocalution = ["hip"]
 rocblas = ["hip"]
 rocfft = ["hip"]
 rocrand = ["hip"]

@@ -35,10 +35,10 @@ is_lib_present!(
     is_hiprtc_present
 );
 // is_lib_present!(
-    // hipdnn,
-    // "hipdnn",
-    // rocm_sys::is_hipdnn_present,
-    // is_hipdnn_present
+// hipdnn,
+// "hipdnn",
+// rocm_sys::is_hipdnn_present,
+// is_hipdnn_present
 // );
 is_lib_present!(
     hipblas,
@@ -59,6 +59,24 @@ is_lib_present!(
     is_hiprand_present
 );
 is_lib_present!(
+    hipsparse,
+    "hipsparse",
+    rocm_sys::is_hipsparse_present,
+    is_hipsparse_present
+);
+is_lib_present!(
+    hipsparselt,
+    "hipsparselt",
+    rocm_sys::is_hipsparselt_present,
+    is_hipsparselt_present
+);
+is_lib_present!(
+    hipsolver,
+    "hipsolver",
+    rocm_sys::is_hipsolver_present,
+    is_hipsolver_present
+);
+is_lib_present!(
     hiptensor,
     "hiptensor",
     rocm_sys::is_hiptensor_present,
@@ -76,6 +94,12 @@ is_lib_present!(
     rocm_sys::is_hipfile_present,
     is_hipfile_present
 );
+// is_lib_present!(
+    // rocalution,
+    // "rocalution",
+    // rocm_sys::is_rocalution_present,
+    // is_rocalution_present
+// );
 is_lib_present!(
     rocblas,
     "rocblas",
@@ -93,6 +117,18 @@ is_lib_present!(
     "rocrand",
     rocm_sys::is_rocrand_present,
     is_rocrand_present
+);
+is_lib_present!(
+    rocsparse,
+    "rocsparse",
+    rocm_sys::is_rocsparse_present,
+    is_rocsparse_present
+);
+is_lib_present!(
+    rocsolver,
+    "rocsolver",
+    rocm_sys::is_rocsolver_present,
+    is_rocsolver_present
 );
 is_lib_present!(
     roctx,

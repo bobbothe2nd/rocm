@@ -12,6 +12,7 @@ categories = ["hardware-support"]
 [package.metadata.docs.rs]
 features = [
     "dynamic-loading",
+    "rocm-dyn",
     "half",
     "hip",
     "hiprtc",
@@ -20,6 +21,7 @@ features = [
     "hipfft",
     "hiptensor",
     "hiprand",
+    "rocrand",
     "roctx",
     "rccl",
     "hipfile",
@@ -28,6 +30,7 @@ features = [
     "hipsparse",
     "rocblas",
     "rocsolver",
+    "rocsparse",
     "miopen",
     "rocprofiler",
 ]
@@ -92,9 +95,9 @@ hipsparse = ["rocm-sys/hipsparse", "hip"]
 hipsparselt = ["rocm-sys/hipsparselt", "hipsparse"]
 hiptensor = ["rocm-sys/hiptensor", "hip"]
 
-rccl = ["rocm-sys/rocalution", "hip"]
+rccl = ["rocm-sys/rccl", "hip"]
 
-rocalution = ["rocm-sys/rocalution", "hip"]
+# rocalution = ["rocm-sys/rocalution", "hip"]
 rocblas = ["rocm-sys/rocblas", "hip", "blas"]
 rocfft = ["rocm-sys/rocfft", "hip", "fft"]
 rocrand = ["rocm-sys/rocrand", "hip"]
