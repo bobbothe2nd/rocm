@@ -121,3 +121,9 @@ impl rocrand_direction_vector_set {
 #[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct rocrand_direction_vector_set(pub ::core::ffi::c_int);
+#[repr(C)]
+#[derive(Debug, Hash, PartialOrd, Ord, PartialEq, Eq, Copy, Clone)]
+pub struct __half {
+    pub __x: u16,
+}
+pub use __half as half;

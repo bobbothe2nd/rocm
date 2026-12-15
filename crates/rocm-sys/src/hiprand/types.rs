@@ -114,9 +114,4 @@ impl hiprandDirectionVectorSet {
 pub struct hiprandDirectionVectorSet(pub ::core::ffi::c_int);
 /// hipRAND vector set for quasirandom generators.
 pub use self::hiprandDirectionVectorSet as hiprandDirectionVectorSet_t;
-#[repr(C)]
-#[derive(Debug, Hash, PartialOrd, Ord, PartialEq, Eq, Copy, Clone)]
-pub struct __half {
-    pub __x: u16,
-}
-pub use __half as half;
+pub use crate::rocrand::{__half, half};
