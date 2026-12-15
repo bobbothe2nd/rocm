@@ -21,6 +21,8 @@ briny-env = "0.1"
 
 [features]
 default = [
+    "rocm-dyn",
+    "dynamic-loading",
     # "roctx",
     # "hipblas",
     # "hipblaslt",
@@ -31,15 +33,14 @@ default = [
     # "miopen",
     # "hipfile"
     # "hiptensor",
-    "hiprand",
+    # "hiprand",
+    # "rocrand",
     "hipsolver",
     "hipsparse",
     "hipsparselt",
     "rocalution",
-    "rocrand",
     "rocsolver",
     "rocsparse",
-    "rocm-dyn",
 ]
 
 # ROCm versions

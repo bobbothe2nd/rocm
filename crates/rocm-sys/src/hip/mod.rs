@@ -1,5 +1,3 @@
-//! All HIP/HIPRTC functions and types as of ROCm 10.1.
-
 mod consts;
 
 pub use consts::*;

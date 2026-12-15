@@ -51,8 +51,6 @@ windows-sys = { version = "0.61.2", features = ["Win32_Foundation"] }
 rocm-build = { path = "../rocm-build", version = "0.3.3" }
 
 [features]
-default = ["hiprtc", "dynamic-loading", "stable_auto"]
-
 # ROCm versions
 rocm-dyn = ["rocm-sys/rocm-dyn"]
 rocm-host = ["rocm-sys/rocm-host"]
