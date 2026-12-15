@@ -3255,6 +3255,12 @@ impl hipSurfaceBoundaryMode {
     pub const hipBoundaryModeTrap: hipSurfaceBoundaryMode = hipSurfaceBoundaryMode(1);
     pub const hipBoundaryModeClamp: hipSurfaceBoundaryMode = hipSurfaceBoundaryMode(2);
 }
+/// hip surface reference
+#[repr(C)]
+#[derive(Debug, Copy, Clone)]
+pub struct surfaceReference {
+    pub surfaceObject: hipSurfaceObject_t,
+}
 #[repr(transparent)]
 /// hip surface boundary modes
 #[cfg_attr(feature = "stable_auto", derive(stable_auto::Auto))]
