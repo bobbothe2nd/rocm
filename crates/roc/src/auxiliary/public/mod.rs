@@ -95,10 +95,10 @@ is_lib_present!(
     is_hipfile_present
 );
 // is_lib_present!(
-    // rocalution,
-    // "rocalution",
-    // rocm_sys::is_rocalution_present,
-    // is_rocalution_present
+//     rocalution,
+//     "rocalution",
+//     rocm_sys::is_rocalution_present,
+//     is_rocalution_present
 // );
 is_lib_present!(
     rocblas,
