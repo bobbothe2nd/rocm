@@ -96,3 +96,20 @@ impl rocsolver_function_ {
 pub struct rocsolver_function_(pub ::core::ffi::c_int);
 /// Used to specify a function with multiple supported algorithm modes.
 pub use self::rocsolver_function_ as rocsolver_function;
+//
+#[deprecated = "Use `rocblas_int`."]
+pub type rocsolver_int = crate::rocblas::rocblas_int;
+#[deprecated = "Use `rocblas_handle`."]
+pub type rocsolver_handle = crate::rocblas::rocblas_handle;
+#[deprecated = "Use `rocblas_storev`."]
+pub type rocsolver_storev = crate::rocblas::rocblas_storev;
+#[deprecated = "Use `rocblas_operation`."]
+pub type rocsolver_operation = crate::rocblas::rocblas_operation;
+#[deprecated = "Use `rocblas_fill`."]
+pub type rocsolver_fill = crate::rocblas::rocblas_fill;
+#[deprecated = "Use `rocblas_diagonal`."]
+pub type rocsolver_diagonal = crate::rocblas::rocblas_diagonal;
+#[deprecated = "Use `rocblas_side`."]
+pub type rocsolver_side = crate::rocblas::rocblas_side;
+#[deprecated = "Use `rocblas_status`."]
+pub type rocsolver_status = crate::rocblas::rocblas_status;

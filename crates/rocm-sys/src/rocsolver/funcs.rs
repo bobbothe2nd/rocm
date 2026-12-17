@@ -159,6 +159,33 @@ rocm_include::link! {
     rocblas_status rocsolver_zunm2l(rocblas_handle handle, rocblas_side side, rocblas_operation trans, rocblas_int m, rocblas_int n, rocblas_int k, *mut rocblas_double_complex A, rocblas_int lda, *mut rocblas_double_complex ipiv, *mut rocblas_double_complex C, rocblas_int ldc);
     rocblas_status rocsolver_cunm2l(rocblas_handle handle, rocblas_side side, rocblas_operation trans, rocblas_int m, rocblas_int n, rocblas_int k, *mut rocblas_float_complex A, rocblas_int lda, *mut rocblas_float_complex ipiv, *mut rocblas_float_complex C, rocblas_int ldc);
     rocblas_status rocsolver_zunmql(rocblas_handle handle, rocblas_side side, rocblas_operation trans, rocblas_int m, rocblas_int n, rocblas_int k, *mut rocblas_double_complex A, rocblas_int lda, *mut rocblas_double_complex ipiv, *mut rocblas_double_complex C, rocblas_int ldc);
+    #[deprecated = "Use `rocblas_create_handle()`.", cfg]
+    rocsolver_status rocsolver_create_handle(*mut rocsolver_handle handle);
+    #[deprecated = "Use `rocblas_destroy_handle()`.", cfg]
+    rocsolver_status rocsolver_destroy_handle(rocsolver_handle handle);
+    #[deprecated = "Use `rocblas_set_stream()`.", cfg]
+    rocsolver_status rocsolver_set_stream(rocsolver_handle handle, hipStream_t stream);
+    #[deprecated = "Use `rocblas_get_stream()`.", cfg]
+    rocsolver_status rocsolver_get_stream(rocsolver_handle handle, *mut hipStream_t stream);
+    #[deprecated = "Use `rocblas_set_vector()`.", cfg]
+    rocsolver_status rocsolver_set_vector(rocsolver_int n, rocsolver_int elem_size, *const void x, rocsolver_int incx, *mut void y, rocsolver_int incy);
+    #[deprecated = "Use `rocblas_get_vector()`.", cfg]
+    rocsolver_status rocsolver_get_vector(rocsolver_int n, rocsolver_int elem_size, *const void x, rocsolver_int incx, *mut void y, rocsolver_int incy);
+    #[deprecated = "Use `rocblas_set_matrix()`.", cfg]
+    rocsolver_status rocsolver_set_matrix(rocsolver_int rows, rocsolver_int cols, rocsolver_int elem_size, *const void a, rocsolver_int lda, *mut void b, rocsolver_int ldb);
+    #[deprecated = "Use `rocblas_get_matrix()`.", cfg]
+    rocsolver_status rocsolver_get_matrix(rocsolver_int rows, rocsolver_int cols, rocsolver_int elem_size, *const void a, rocsolver_int lda, *mut void b, rocsolver_int ldb);
+    rocblas_status rocsolver_get_version_string(*mut char buf, size_t len);
+    rocblas_status rocsolver_get_version_string_size(*mut size_t len);
+    rocblas_status rocsolver_set_alg_mode(rocblas_handle handle, rocsolver_function func, rocsolver_alg_mode mode);
+    rocblas_status rocsolver_get_alg_mode(rocblas_handle handle, rocsolver_function func, *mut rocsolver_alg_mode mode);
+    rocblas_status rocsolver_log_begin();
+    rocblas_status rocsolver_log_end();
+    rocblas_status rocsolver_log_set_layer_mode(rocblas_layer_mode_flags layer_mode);
+    rocblas_status rocsolver_log_set_max_levels(rocblas_int max_levels);
+    rocblas_status rocsolver_log_restore_defaults();
+    rocblas_status rocsolver_log_write_profile();
+    rocblas_status rocsolver_log_flush_profile();
 
     // LAPACK
     rocblas_status rocsolver_zpotf2_64(rocblas_handle handle, rocblas_fill uplo, int64_t n, *mut rocblas_double_complex A, int64_t lda, *mut int64_t info);
@@ -281,4 +308,26 @@ rocm_include::link! {
     rocblas_status rocsolver_csytrf_strided_batched(rocblas_handle handle, rocblas_fill uplo, rocblas_int n, *mut rocblas_float_complex A, rocblas_int lda, rocblas_stride strideA, *mut rocblas_int ipiv, rocblas_stride strideP, *mut rocblas_int info, rocblas_int batch_count);
     rocblas_status rocsolver_dsytrf_strided_batched(rocblas_handle handle, rocblas_fill uplo, rocblas_int n, *mut double A, rocblas_int lda, rocblas_stride strideA, *mut rocblas_int ipiv, rocblas_stride strideP, *mut rocblas_int info, rocblas_int batch_count);
     rocblas_status rocsolver_ssytrf_strided_batched(rocblas_handle handle, rocblas_fill uplo, rocblas_int n, *mut float A, rocblas_int lda, rocblas_stride strideA, *mut rocblas_int ipiv, rocblas_stride strideP, *mut rocblas_int info, rocblas_int batch_count);
+    // ...
+
+    // LAPACK-like
+    // ...
+
+    // refactorization and direct solving
+    rocblas_status rocsolver_create_rfinfo(*mut rocsolver_rfinfo rfinfo, rocblas_handle handle);
+    rocblas_status rocsolver_destroy_rfinfo(rocsolver_rfinfo rfinfo);
+    rocblas_status rocsolver_set_rfinfo_mode(rocsolver_rfinfo rfinfo, rocsolver_rfinfo_mode mode);
+    rocblas_status rocsolver_get_rfinfo_mode(rocsolver_rfinfo rfinfo, *mut rocsolver_rfinfo_mode mode);
+    rocblas_status rocsolver_dcsrrf_analysis(rocblas_handle handle, rocblas_int n, rocblas_int nrhs, rocblas_int nnzM, *mut rocblas_int ptrM, *mut rocblas_int indM, *mut double valM, rocblas_int nnzT, *mut rocblas_int ptrT, *mut rocblas_int indT, *mut double valT, *mut rocblas_int pivP, *mut rocblas_int pivQ, *mut double B, rocblas_int ldb, rocsolver_rfinfo rfinfo);
+    rocblas_status rocsolver_scsrrf_analysis(rocblas_handle handle, rocblas_int n, rocblas_int nrhs, rocblas_int nnzM, *mut rocblas_int ptrM, *mut rocblas_int indM, *mut float valM, rocblas_int nnzT, *mut rocblas_int ptrT, *mut rocblas_int indT, *mut float valT, *mut rocblas_int pivP, *mut rocblas_int pivQ, *mut float B, rocblas_int ldb, rocsolver_rfinfo rfinfo);
+    rocblas_status rocsolver_dcsrrf_sumlu(rocblas_handle handle, rocblas_int n, rocblas_int nnzL, *mut rocblas_int ptrL, *mut rocblas_int indL, *mut double valL, rocblas_int nnzU, *mut rocblas_int ptrU, *mut rocblas_int indU, *mut double valU, *mut rocblas_int ptrT, *mut rocblas_int indT, *mut double valT);
+    rocblas_status rocsolver_scsrrf_sumlu(rocblas_handle handle, rocblas_int n, rocblas_int nnzL, *mut rocblas_int ptrL, *mut rocblas_int indL, *mut float valL, rocblas_int nnzU, *mut rocblas_int ptrU, *mut rocblas_int indU, *mut float valU, *mut rocblas_int ptrT, *mut rocblas_int indT, *mut float valT);
+    rocblas_status rocsolver_dcsrrf_splitlu(rocblas_handle handle, rocblas_int n, rocblas_int nnzT, *mut rocblas_int ptrT, *mut rocblas_int indT, *mut double valT, *mut rocblas_int ptrL, *mut rocblas_int indL, *mut double valL, *mut rocblas_int ptrU, *mut rocblas_int indU, *mut double valU);
+    rocblas_status rocsolver_scsrrf_splitlu(rocblas_handle handle, rocblas_int n, rocblas_int nnzT, *mut rocblas_int ptrT, *mut rocblas_int indT, *mut float valT, *mut rocblas_int ptrL, *mut rocblas_int indL, *mut float valL, *mut rocblas_int ptrU, *mut rocblas_int indU, *mut float valU);
+    rocblas_status rocsolver_dcsrrf_refactlu(rocblas_handle handle, rocblas_int n, rocblas_int nnzA, *mut rocblas_int ptrA, *mut rocblas_int indA, *mut double valA, rocblas_int nnzT, *mut rocblas_int ptrT, *mut rocblas_int indT, *mut double valT, *mut rocblas_int pivP, *mut rocblas_int pivQ, rocsolver_rfinfo rfinfo);
+    rocblas_status rocsolver_scsrrf_refactlu(rocblas_handle handle, rocblas_int n, rocblas_int nnzA, *mut rocblas_int ptrA, *mut rocblas_int indA, *mut float valA, rocblas_int nnzT, *mut rocblas_int ptrT, *mut rocblas_int indT, *mut float valT, *mut rocblas_int pivP, *mut rocblas_int pivQ, rocsolver_rfinfo rfinfo);
+    rocblas_status rocsolver_dcsrrf_refactchol(rocblas_handle handle, rocblas_int n, rocblas_int nnzA, *mut rocblas_int ptrA, *mut rocblas_int indA, *mut double valA, rocblas_int nnzT, *mut rocblas_int ptrT, *mut rocblas_int indT, *mut double valT, *mut rocblas_int pivQ, rocsolver_rfinfo rfinfo);
+    rocblas_status rocsolver_scsrrf_refactchol(rocblas_handle handle, rocblas_int n, rocblas_int nnzA, *mut rocblas_int ptrA, *mut rocblas_int indA, *mut float valA, rocblas_int nnzT, *mut rocblas_int ptrT, *mut rocblas_int indT, *mut float valT, *mut rocblas_int pivQ, rocsolver_rfinfo rfinfo);
+    rocblas_status rocsolver_dcsrrf_solve(rocblas_handle handle, rocblas_int n, rocblas_int nrhs, rocblas_int nnzT, *mut rocblas_int ptrT, *mut rocblas_int indT, *mut double valT, *mut rocblas_int pivP, *mut rocblas_int pivQ, *mut double B, rocblas_int ldb, rocsolver_rfinfo rfinfo);
+    rocblas_status rocsolver_scsrrf_solve(rocblas_handle handle, rocblas_int n, rocblas_int nrhs, rocblas_int nnzT, *mut rocblas_int ptrT, *mut rocblas_int indT, *mut float valT, *mut rocblas_int pivP, *mut rocblas_int pivQ, *mut float B, rocblas_int ldb, rocsolver_rfinfo rfinfo);
 }
